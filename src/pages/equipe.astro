@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import equipe from '../../data/equipe.json';
+import '../styles/paginas.css';
+---
+<Base
+  titulo="Equipe"
+  descricao="Quem faz o Filogenia Viva: autores, vínculos e contatos."
+  prancha="Prancha IV · Equipe"
+>
+  <section class="pag wrap">
+    <header class="pag-topo">
+      <h1>Equipe</h1>
+      <div class="pag-lado">
+        <p class="caps">Autores do resumo expandido</p>
+        <p class="lede">Zoologia de um lado, narrativa e mídias imersivas do outro. Para falar com a equipe, use os contatos abaixo de cada nome.</p>
+      </div>
+    </header>
+
+    <ul class="equipe">
+      {equipe.pessoas.map((p) => (
+        <li class="pessoa">
+          {p.papel && <p class="leg">{p.papel}</p>}
+          <h2>{p.nome}</h2>
+          <p>{p.formacao}</p>
+          <ul class="etiqueta" aria-label={`Vínculos de ${p.nome}`}>
+            {p.vinculos.map((v) => <li>{v}</li>)}
+          </ul>
+          <ul class="contatos">
+            {p.email && (
+              <li><span class="leg">E-mail</span><a href={`mailto:${p.email}`}>{p.email}</a></li>
+            )}
+            {p.linkedin && (
+              <li><span class="leg">LinkedIn</span><a href={p.linkedin} rel="noopener me">{p.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a></li>
+            )}
+          </ul>
+        </li>
+      ))}
+    </ul>
+
+    <div class="notas">
+      <div><p class="leg">Nota 1 · Vínculos</p><p>As instituições indicam o vínculo de cada autor, como no resumo expandido.</p></div>
+      <div class="dupla"><p class="leg">Nota 2 · Agradecimentos</p><p>{equipe.agradecimentos}</p></div>
+    </div>
+  </section>
+</Base>

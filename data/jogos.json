@@ -1,0 +1,150 @@
+{
+  "como_editar": "Cada jogo tem slug (o endereço da página, sem espaços nem acentos), numero, nome, emblema (arvore, ninho, etiquetas, cartas ou relogio), formato, mecanica e conhecimento (como no Quadro 1 do resumo), resumo, passos_titulo, passos, existe e falta (listas) e cuidado. Em 'selos', use tipo 'jogavel' só para o que realmente funciona; o resto é 'dev'. Campos opcionais: 'exemplo_titulo' e 'exemplo', e 'acao' (botão). Nos textos, <i>...</i> deixa o nome científico em itálico.",
+  "fonte": "Quadro 1 do resumo expandido, elaborado pelos autores (2026).",
+  "jogos": [
+    {
+      "slug": "arvore-viva",
+      "numero": 1,
+      "nome": "Árvore viva",
+      "emblema": "arvore",
+      "formato": "Realidade aumentada, com versão web",
+      "selos": [
+        { "tipo": "jogavel", "texto": "Protótipo web jogável" },
+        { "tipo": "dev", "texto": "Realidade aumentada: em desenvolvimento" }
+      ],
+      "mecanica": "Montar e percorrer a árvore dos Hymenoptera a partir das características de cada espécie.",
+      "conhecimento": "Filogenia e ancestralidade comum",
+      "resumo": "A pergunta “quem veio primeiro?” conduz o jogador pelos pontos em que abelhas, formigas e vespas se separaram. A versão web já funciona neste site. O modo em realidade aumentada, em que a árvore se abre no espaço a partir de um ninho físico, ainda está em desenvolvimento.",
+      "passos_titulo": "Como se joga na versão web",
+      "passos": [
+        "Escolha, entre caba-tatu, formiga e abelha, o par de parentes mais próximos.",
+        "Veja o galho crescer e mostrar quem divide o ancestral comum mais recente.",
+        "Abra a árvore e toque em cada nó ou ponta de ramo para ler a ficha.",
+        "Troque para “Outros modos de agrupar” e compare: ninho, ferroada, vida em grupo e nome."
+      ],
+      "existe": [
+        "Versão web do jogo, na capa deste site",
+        "Árvore gerada de um arquivo de dados, que a curadoria edita sem programar",
+        "Fichas dos onze nós e pontas de ramo"
+      ],
+      "falta": [
+        "Modelo tridimensional da caba-tatu e do ninho",
+        "Modo em realidade aumentada pelo navegador do celular (WebXR)",
+        "Teste com visitantes e estudantes"
+      ],
+      "cuidado": "A árvore é uma simplificação de Peters et al. (2017): mostra seis ramos de uma ordem com mais de 153 mil espécies descritas. A vida social em colônias surgiu mais de uma vez nessa árvore, e a maioria das abelhas e vespas é solitária.",
+      "acao": { "texto": "Jogar agora", "caminho": "" }
+    },
+    {
+      "slug": "quem-e-essa-caba",
+      "numero": 2,
+      "nome": "Quem é essa caba?",
+      "emblema": "ninho",
+      "formato": "Digital, sem internet",
+      "selos": [{ "tipo": "dev", "texto": "Em desenvolvimento" }],
+      "mecanica": "Identificar a espécie combinando pistas taxonômicas e pistas populares, como o formato do ninho.",
+      "conhecimento": "Taxonomia científica e saber local",
+      "resumo": "Um jogo de identificação com dois tipos de pista. As taxonômicas vêm da ciência: o corpo, a cintura, as asas. As populares vêm de quem convive com o inseto: o formato do ninho, o nome. O jogador chega à espécie combinando as duas.",
+      "passos_titulo": "Como o jogo deve funcionar",
+      "passos": [
+        "O jogo mostra uma espécie sem dizer o nome.",
+        "O jogador reúne pistas taxonômicas, como a cintura fina e as asas, e pistas populares, como o formato do ninho.",
+        "Combinando as duas, ele identifica a espécie e vê o nome científico e o nome popular lado a lado."
+      ],
+      "exemplo_titulo": "Um exemplo com a espécie-âncora",
+      "exemplo": "Pista popular: o ninho lembra a carapaça de um tatu. Pista taxonômica: vespa social da família Vespidae. Resposta: caba-tatu, <i>Synoeca surinama</i> (Linnaeus).",
+      "existe": [
+        "Mecânica definida no catálogo do projeto",
+        "Primeira espécie escolhida: a caba-tatu"
+      ],
+      "falta": [
+        "Lista de espécies com curadoria científica",
+        "Ilustrações e pistas de cada espécie",
+        "Programação do jogo e versão que funciona sem internet",
+        "Teste com estudantes"
+      ],
+      "cuidado": "As pistas populares vêm só de registros já publicados. E nem toda caba vive em colônia: a maioria das vespas é solitária."
+    },
+    {
+      "slug": "nomes-que-voam",
+      "numero": 3,
+      "nome": "Nomes que voam",
+      "emblema": "etiquetas",
+      "formato": "Digital, sem internet",
+      "selos": [{ "tipo": "dev", "texto": "Em desenvolvimento" }],
+      "mecanica": "Associar cada espécie a seus nomes científicos, populares e indígenas.",
+      "conhecimento": "Línguas e etimologia",
+      "resumo": "Cada espécie carrega mais de um nome. O jogo pede que o jogador associe uma espécie aos nomes que são dela e mostra de que língua vem cada um.",
+      "passos_titulo": "Como o jogo deve funcionar",
+      "passos": [
+        "O jogo mostra uma espécie e um conjunto de nomes.",
+        "O jogador liga a espécie aos nomes que são dela.",
+        "Cada acerto revela a origem do nome e a língua de onde ele vem."
+      ],
+      "exemplo_titulo": "Os primeiros nomes",
+      "exemplo": "“Caba” tem origem tupi. “Marimbondo” vem do quimbundo. A caba-tatu, <i>Synoeca surinama</i> (Linnaeus), tem esse nome porque o ninho lembra a carapaça de um tatu.",
+      "existe": [
+        "Mecânica definida no catálogo do projeto",
+        "Primeiros nomes populares com origem publicada: “caba” e “marimbondo”"
+      ],
+      "falta": [
+        "Levantamento bibliográfico dos nomes populares já registrados",
+        "Programação do jogo e versão que funciona sem internet",
+        "Teste com estudantes"
+      ],
+      "cuidado": "Nesta fase entram só nomes populares já publicados. Nomes indígenas entram apenas com consentimento livre, prévio e informado e seguindo os princípios CARE de governança de dados indígenas (Carroll et al., 2020): as comunidades decidem o que pode ser mostrado. Nenhum nome é inventado."
+    },
+    {
+      "slug": "memoria-do-ninho",
+      "numero": 4,
+      "nome": "Memória do ninho",
+      "emblema": "cartas",
+      "formato": "Analógico, de cartas",
+      "selos": [{ "tipo": "dev", "texto": "Em desenvolvimento" }],
+      "mecanica": "Formar pares entre espécie, ninho e serviço ecossistêmico.",
+      "conhecimento": "Ecologia; jogo analógico",
+      "resumo": "Um jogo de memória para a mesa, sem tela e sem energia elétrica. Em vez de cartas iguais, o jogador junta o que anda junto: a espécie, o ninho que ela constrói e o serviço que ela presta ao ambiente.",
+      "passos_titulo": "Como o jogo deve funcionar",
+      "passos": [
+        "As cartas ficam viradas para baixo na mesa.",
+        "Cada jogador vira cartas e tenta juntar espécie, ninho e serviço ecossistêmico.",
+        "Quem forma o conjunto certo fica com as cartas."
+      ],
+      "exemplo_titulo": "Um conjunto possível",
+      "exemplo": "Caba-tatu, ninho de papel feito de fibra vegetal mastigada, controle de lagartas e de outros insetos.",
+      "existe": ["Mecânica definida no catálogo do projeto"],
+      "falta": [
+        "Cartas ilustradas",
+        "Arquivo para imprimir e recortar",
+        "Teste em sala de aula"
+      ],
+      "cuidado": "Os serviços ecossistêmicos das vespas seguem Brock, Cini e Sumner (2021): controle biológico, polinização, decomposição e dispersão de sementes."
+    },
+    {
+      "slug": "quem-voce-salva",
+      "numero": 5,
+      "nome": "Quem você salva?",
+      "emblema": "relogio",
+      "formato": "Digital, sem internet",
+      "selos": [{ "tipo": "dev", "texto": "Em desenvolvimento" }],
+      "mecanica": "Escolher entre abelhas, formigas e vespas quais proteger e acompanhar as consequências sob um relógio climático.",
+      "conhecimento": "Serviços ecossistêmicos e clima",
+      "resumo": "Um jogo de escolha com o tempo correndo. Sob um relógio climático, o jogador decide quais grupos proteger, entre abelhas, formigas e vespas, e acompanha o que acontece com o ambiente depois de cada decisão.",
+      "passos_titulo": "Como o jogo deve funcionar",
+      "passos": [
+        "O relógio climático começa a correr.",
+        "O jogador escolhe quais grupos proteger.",
+        "O cenário muda e mostra o efeito da ausência de cada grupo que ficou de fora."
+      ],
+      "exemplo_titulo": "O que cada ausência provoca",
+      "exemplo": "Sem abelhas faltam polinização e frutos. Sem formigas a matéria orgânica se acumula. Sem vespas as lagartas se multiplicam.",
+      "existe": ["Mecânica e efeitos de cada ausência definidos no catálogo do projeto"],
+      "falta": [
+        "Cenários do relógio climático, com base em dados publicados",
+        "Programação do jogo e versão que funciona sem internet",
+        "Teste com estudantes"
+      ],
+      "cuidado": "A ausência de qualquer um dos três grupos tem efeito visível: eles sustentam funções diferentes do mesmo ambiente."
+    }
+  ]
+}

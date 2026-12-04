@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import catalogo from '../../../data/jogos.json';
+import { emblema } from '../../lib/emblemas.js';
+import '../../styles/paginas.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Base
+  titulo="Catálogo de jogos"
+  descricao="Os cinco jogos do Filogenia Viva, com o estado real de cada um: o que já se joga e o que está em desenvolvimento."
+  prancha="Prancha III · Catálogo"
+>
+  <section class="pag wrap">
+    <header class="pag-topo">
+      <h1>Catálogo de jogos</h1>
+      <div class="pag-lado">
+        <p class="caps">Cinco jogos, do museu à escola</p>
+        <p class="lede">Um catálogo pensado para levar a árvore além do museu. Como a conexão nas escolas ribeirinhas pode ser limitada, parte dele é analógica ou funciona sem internet.</p>
+      </div>
+    </header>
+
+    <ol class="cat">
+      {catalogo.jogos.map((j) => (
+        <li class="cat-item">
+          <span class="cat-num" aria-hidden="true">{j.numero}</span>
+          <div class="cat-emb" set:html={emblema(j.emblema)} />
+          <div class="cat-txt">
+            <p class="leg">Jogo {j.numero} · {j.formato}</p>
+            <h2><a href={`${base}jogos/${j.slug}/`}>{j.nome}</a></h2>
+            <p>{j.mecanica}</p>
+            <p class="cat-saber">Conhecimento mobilizado: {j.conhecimento.toLowerCase()}.</p>
+          </div>
+          <div class="cat-selos selos">
+            {j.selos.map((s) => <span class:list={['carimbo', 'caps', s.tipo === 'jogavel' ? 'mata' : 'dev']}>{s.texto}</span>)}
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="notas">
+      <div><p class="leg">Nota 1 · Estado</p><p>Só a Árvore viva tem versão jogável, na web. Os outros quatro jogos estão em desenvolvimento: a página de cada um diz o que existe e o que falta.</p></div>
+      <div><p class="leg">Nota 2 · Sem internet</p><p>Os jogos digitais são pensados para funcionar sem conexão depois de abertos uma vez. A Memória do ninho dispensa tela e energia.</p></div>
+      <div><p class="leg">Nota 3 · Fonte</p><p>{catalogo.fonte}</p></div>
+    </div>
+  </section>
+</Base>

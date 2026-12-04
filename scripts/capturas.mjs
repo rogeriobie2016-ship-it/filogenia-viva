@@ -1,4 +1,4 @@
-// Capturas de tela da capa em 390 px e 1440 px, com Playwright.
+// Capturas de tela da capa e das páginas internas em 390 px e 1440 px, com Playwright.
 // Uso: node scripts/capturas.mjs [url]   (padrão: http://127.0.0.1:4417/filogenia-viva/)
 // Usa o Chromium que o Playwright já baixou. Para outro navegador, defina CHROME_PATH.
 import { chromium } from 'playwright-core';
@@ -30,6 +30,10 @@ function acharChrome() {
 
 const navegador = await chromium.launch({ executablePath: acharChrome() });
 const erros = [];
+const PAGINAS = [
+  ['projeto', 'projeto/'], ['jogos', 'jogos/'], ['jogo1', 'jogos/arvore-viva/'], ['jogo3', 'jogos/nomes-que-voam/'],
+  ['equipe', 'equipe/'], ['proposta', 'proposta/'], ['referencias', 'referencias/'],
+];
 
 for (const largura of [390, 1440]) {
   const pagina = await navegador.newPage({ viewport: { width: largura, height: largura < 600 ? 844 : 900 }, deviceScaleFactor: largura < 600 ? 2 : 1 });
@@ -54,8 +58,17 @@ for (const largura of [390, 1440]) {
   await pagina.waitForTimeout(1200);
   await foto('5-outros-modos');
 
-  const estouro = await pagina.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-  console.log(`${largura}px: estouro horizontal = ${estouro}px`);
+  const medir = () => pagina.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  console.log(`${largura}px capa: estouro horizontal = ${await medir()}px`);
+
+  // páginas internas
+  for (const [nome, caminho] of PAGINAS) {
+    await pagina.goto(url + caminho, { waitUntil: 'networkidle' });
+    await pagina.evaluate(() => document.fonts.ready);
+    await pagina.waitForTimeout(700);
+    await foto(`p-${nome}`);
+    console.log(`${largura}px ${nome}: estouro horizontal = ${await medir()}px`);
+  }
   await pagina.close();
 }
 

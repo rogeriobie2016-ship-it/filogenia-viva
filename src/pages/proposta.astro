@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import equipe from '../../data/equipe.json';
+import { ARQUIVO_PROPOSTA } from '../config.js';
+import '../styles/paginas.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const linkProposta = /^https?:/.test(ARQUIVO_PROPOSTA) ? ARQUIVO_PROPOSTA : base + ARQUIVO_PROPOSTA;
+const CHAVES = ['divulgação científica', 'jogos', 'realidade aumentada', 'filogenia', 'Hymenoptera', 'saberes tradicionais'];
+---
+<Base
+  titulo="Proposta"
+  descricao="Resumo expandido do Filogenia Viva, submetido ao JECCTI Amazônia 2026, para ler em PDF."
+  prancha="Prancha V · Proposta"
+>
+  <section class="pag wrap">
+    <header class="pag-topo">
+      <h1>Proposta</h1>
+      <div class="pag-lado">
+        <p class="caps">Resumo expandido, como foi submetido</p>
+        <p class="lede">O documento completo, com introdução, justificativa, metodologia, resultados preliminares e referências.</p>
+      </div>
+    </header>
+
+    <div class="folha">
+      <p class="leg">Resumo expandido · 7 páginas · PDF</p>
+      <p class="folha-titulo">Filogenia viva: jogos e mídias imersivas para contar a evolução de abelhas, formigas e vespas em diálogo com os saberes tradicionais da Amazônia</p>
+      <p class="folha-en" lang="en">Living phylogeny: games and immersive media to tell the evolution of bees, ants and wasps in dialogue with traditional knowledge from the Amazon</p>
+      <p class="folha-meta">{equipe.pessoas.map((p) => p.nome).join(', ')}.</p>
+      <p class="folha-meta">Trabalho apresentado no GT Jogos, Tecnologias Interativas e Divulgação Científica e Tecnológica do 1º Encontro de Jogos, Educação e Comunicação Pública de CT&amp;I na Amazônia (JECCTI Amazônia), de 2 a 5 de dezembro de 2026, Museu Paraense Emílio Goeldi, Belém, Pará.</p>
+      <a class="btn caps" href={linkProposta}>Ler o resumo expandido (PDF)</a>
+      <ul class="chaves" aria-label="Palavras-chave">
+        {CHAVES.map((c) => <li>{c}</li>)}
+      </ul>
+    </div>
+
+    <div class="notas">
+      <div><p class="leg">Nota 1 · Objetivo</p><p>Desenvolver uma instalação em realidade aumentada e um catálogo de jogos que tornem navegável a árvore evolutiva dos Hymenoptera, colocando lado a lado a filogenia e os saberes locais, para uso em museus e em escolas públicas.</p></div>
+      <div><p class="leg">Nota 2 · Estado</p><p>Projeto em fase de concepção e prototipagem. Os resultados descritos no resumo referem-se ao desenho da proposta.</p></div>
+      <div><p class="leg">Nota 3 · No site</p><p>O jogo citado no resumo está <a href={base}>na capa</a>. O Quadro 1 virou o <a href={`${base}jogos/`}>catálogo</a>, e a lista completa de fontes está em <a href={`${base}referencias/`}>referências</a>.</p></div>
+    </div>
+  </section>
+</Base>

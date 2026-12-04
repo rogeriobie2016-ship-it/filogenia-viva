@@ -1,0 +1,67 @@
+{
+  "como_editar": "Uma referência por item, em ordem alfabética, no padrão ABNT. 'destaque' é o trecho em negrito (o título do livro ou o nome do periódico). 'link' é opcional.",
+  "itens": [
+    {
+      "antes": "AMANO, T.; GONZÁLEZ-VARO, J.; SUTHERLAND, W. Languages are still a major barrier to global science. ",
+      "destaque": "PLOS Biology",
+      "depois": ", [s. l.], v. 14, n. 12, e2000933, 2016.",
+      "link": "https://doi.org/10.1371/journal.pbio.2000933"
+    },
+    {
+      "antes": "BROCK, R.; CINI, A.; SUMNER, S. Ecosystem services provided by aculeate wasps. ",
+      "destaque": "Biological Reviews",
+      "depois": ", [s. l.], v. 96, n. 4, p. 1645-1675, 2021.",
+      "link": "https://doi.org/10.1111/brv.12719"
+    },
+    {
+      "antes": "CAMARGO, J. M. F.; POSEY, D. A. Conhecimento dos Kayapó sobre as abelhas sociais sem ferrão (Meliponidae, Apidae, Hymenoptera): notas adicionais. ",
+      "destaque": "Boletim do Museu Paraense Emílio Goeldi",
+      "depois": ", Série Zoologia, Belém, v. 6, n. 1, p. 17-42, 1990."
+    },
+    {
+      "antes": "CARROLL, S. et al. The CARE Principles for Indigenous Data Governance. ",
+      "destaque": "Data Science Journal",
+      "depois": ", [s. l.], v. 19, art. 43, 2020.",
+      "link": "https://doi.org/10.5334/dsj-2020-043"
+    },
+    {
+      "antes": "ESCOBAR, A. ",
+      "destaque": "Designs for the pluriverse",
+      "depois": ": radical interdependence, autonomy, and the making of worlds. Durham: Duke University Press, 2018."
+    },
+    {
+      "antes": "KERBL, B. et al. 3D Gaussian splatting for real-time radiance field rendering. ",
+      "destaque": "ACM Transactions on Graphics",
+      "depois": ", [s. l.], v. 42, n. 4, art. 139, 2023.",
+      "link": "https://doi.org/10.1145/3592433"
+    },
+    {
+      "antes": "KRENAK, A. ",
+      "destaque": "Futuro ancestral",
+      "depois": ". São Paulo: Companhia das Letras, 2022."
+    },
+    {
+      "antes": "KRENAK, A. ",
+      "destaque": "Ideias para adiar o fim do mundo",
+      "depois": ". São Paulo: Companhia das Letras, 2019."
+    },
+    {
+      "antes": "MACEDO, T.; MARTINS, E. Entre estratégias, desafios e experiências: a inovação no jornalismo científico do Museu Paraense Emílio Goeldi. ",
+      "destaque": "Estudos em Jornalismo e Mídia",
+      "depois": ", Florianópolis, v. 21, n. 2, e98385, 2024.",
+      "link": "https://doi.org/10.5007/1984-6924.2024.e98385"
+    },
+    {
+      "antes": "PETERS, R. et al. Evolutionary history of the Hymenoptera. ",
+      "destaque": "Current Biology",
+      "depois": ", [s. l.], v. 27, n. 7, p. 1013-1018, 2017.",
+      "link": "https://doi.org/10.1016/j.cub.2017.01.027"
+    },
+    {
+      "antes": "POSEY, D. Wasps, warriors and fearless men: ethnoentomology of the Kayapó Indians of Central Brazil. ",
+      "destaque": "Journal of Ethnobiology",
+      "depois": ", [s. l.], v. 1, n. 1, p. 165-174, 1981. Acesso em: 19 nov. 2026.",
+      "link": "https://ethnobiology.org/sites/default/files/pdfs/JoE/1-1/Posey1981.pdf"
+    }
+  ]
+}

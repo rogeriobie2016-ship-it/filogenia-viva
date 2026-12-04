@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import refs from '../../data/referencias.json';
+import '../styles/paginas.css';
+
+const curto = (u) => u.replace(/^https?:\/\//, '');
+const num = (n) => String(n).padStart(2, '0');
+---
+<Base
+  titulo="Referências"
+  descricao="As fontes que sustentam o Filogenia Viva: filogenia dos Hymenoptera, etnoentomologia, pluriverso e governança de dados indígenas."
+  prancha="Prancha VI · Referências"
+>
+  <section class="pag wrap">
+    <header class="pag-topo">
+      <h1>Referências</h1>
+      <div class="pag-lado">
+        <p class="caps">De onde vem o que o site afirma</p>
+        <p class="lede">As onze fontes do resumo expandido, no padrão ABNT. Tudo o que o site diz sobre a árvore, os nomes e os serviços desses insetos sai daqui.</p>
+      </div>
+    </header>
+
+    <ol class="refs">
+      {refs.itens.map((r, i) => (
+        <li>
+          <span class="leg" aria-hidden="true">{num(i + 1)}</span>
+          <p>
+            {r.antes}<strong>{r.destaque}</strong>{r.depois}
+            {r.link && <><br /><a href={r.link} rel="noopener">{curto(r.link)}</a></>}
+          </p>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Base>

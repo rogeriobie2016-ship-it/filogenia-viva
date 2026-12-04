@@ -5,9 +5,12 @@ import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource/dm-mono/400.css';
 import '@fontsource/dm-mono/500.css';
 import '../styles/global.css';
+import { MENU } from '../config.js';
 
 const { titulo, descricao, prancha } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const aqui = Astro.url.pathname.replace(/\/?$/, '/');
+const atual = (caminho) => (caminho === '' ? aqui === base : aqui.startsWith(base + caminho));
 const tituloPagina = titulo ? `${titulo} · Filogenia Viva` : 'Filogenia Viva';
 ---
 <!doctype html>
@@ -41,13 +44,24 @@ const tituloPagina = titulo ? `${titulo} · Filogenia Viva` : 'Filogenia Viva';
     <header class="cabeca">
       <div class="wrap">
         <a class="marca" href={base}>Filogenia Viva</a>
-        {prancha && <p class="leg">{prancha}</p>}
+        <nav class="menu" aria-label="Seções do site">
+          <ul>
+            {MENU.map((m) => (
+              <li>
+                <a href={base + m.caminho} aria-current={atual(m.caminho) ? 'page' : undefined}>
+                  <span class="menu-n" aria-hidden="true">{m.num}</span>{m.rotulo}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
       <!-- as costelas do ninho da caba-tatu, que lembram a carapaça do tatu -->
       <svg class="escamas" aria-hidden="true"><rect width="100%" height="100%" fill="#c7b594" /><rect width="100%" height="100%" fill="url(#escamas)" /></svg>
     </header>
 
     <main id="conteudo">
+      {prancha && <p class="wrap leg prancha">{prancha}</p>}
       <slot />
     </main>
 
@@ -55,6 +69,9 @@ const tituloPagina = titulo ? `${titulo} · Filogenia Viva` : 'Filogenia Viva';
       <div class="wrap">
         <p class="caps">Filogenia Viva · projeto em concepção e prototipagem, 2026</p>
         <p>Árvore simplificada para divulgação, com base em Peters et al. (2017). Ilustrações originais do projeto, desenhadas em SVG.</p>
+        <ul class="rodape-links">
+          {MENU.map((m) => <li><a href={base + m.caminho}>{m.rotulo}</a></li>)}
+        </ul>
       </div>
     </footer>
   </body>

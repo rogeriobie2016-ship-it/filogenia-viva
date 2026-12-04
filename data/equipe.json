@@ -1,0 +1,40 @@
+{
+  "como_editar": "Cada pessoa tem nome, vinculos (lista de instituições), formacao (como na nota de rodapé do resumo), email e, se houver, papel e linkedin (endereço completo do perfil, https://www.linkedin.com/in/...). Deixe 'linkedin' vazio (\"\") enquanto não tiver o endereço confirmado pela pessoa: o link só aparece quando o campo está preenchido.",
+  "pessoas": [
+    {
+      "nome": "Antônio Rogério Bié de Moura",
+      "vinculos": ["Arizona State University (ASU)"],
+      "formacao": "Mestrando em Narrative and Emerging Media pela Arizona State University.",
+      "papel": "Direção criativa e XR",
+      "email": "abiedemo@asu.edu",
+      "linkedin": ""
+    },
+    {
+      "nome": "Melquisedeque Valente",
+      "vinculos": [
+        "Universidade Federal do Pará (UFPA)",
+        "Museu Paraense Emílio Goeldi (MPEG)",
+        "University of California, Davis (UC Davis)"
+      ],
+      "formacao": "Doutorando em Zoologia pela Universidade Federal do Pará e pelo Museu Paraense Emílio Goeldi. Mestre em Zoologia.",
+      "papel": "Curadoria científica (vespas)",
+      "email": "melquivalente99@gmail.com",
+      "linkedin": ""
+    },
+    {
+      "nome": "Lívia Pires do Prado",
+      "vinculos": ["Instituto Tecnológico Vale (ITV)", "Museu Paraense Emílio Goeldi (MPEG)"],
+      "formacao": "Pós-doutoranda no Instituto Tecnológico Vale. Doutora em Zoologia pela Universidade Federal do Pará e pelo Museu Paraense Emílio Goeldi.",
+      "email": "livia.pires7@gmail.com",
+      "linkedin": ""
+    },
+    {
+      "nome": "Nonny de la Peña",
+      "vinculos": ["Arizona State University (ASU)"],
+      "formacao": "Diretora do programa Narrative and Emerging Media e Professor of Practice na The Sidney Poitier New American Film School, Arizona State University.",
+      "email": "anonny@asu.edu",
+      "linkedin": ""
+    }
+  ],
+  "agradecimentos": "Melquisedeque Valente agradece à Coordenação de Aperfeiçoamento de Pessoal de Nível Superior, Brasil (CAPES), Código de Financiamento 001. Os autores agradecem ao Conselho Nacional de Desenvolvimento Científico e Tecnológico (CNPq). Este trabalho integra os projetos financiados pelos processos nº 441201/2023-7 (PPBio), nº 445024/2024-0 (Conhecimento Brasil) e nº 406104/2025-5 (Chamada Universal)."
+}

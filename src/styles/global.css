@@ -92,9 +92,9 @@ button:disabled { cursor: default; }
 
 /* ---------- cabeçalho e rodapé ---------- */
 .cabeca .wrap {
-  display: flex; flex-wrap: wrap; gap: 0.3rem 1.5rem;
+  display: flex; flex-wrap: wrap; gap: 0.1rem 2rem;
   align-items: baseline; justify-content: space-between;
-  padding-block: 0.9rem 0.8rem;
+  padding-block: 0.9rem 0.5rem;
 }
 .marca {
   font-family: var(--f-display); font-size: 1.7rem; line-height: 1;
@@ -102,9 +102,27 @@ button:disabled { cursor: default; }
 }
 .escamas { width: 100%; height: 44px; border-block: 2px solid var(--tinta); }
 
+/* menu: cada página é uma prancha numerada */
+.menu ul { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
+.menu a {
+  display: flex; align-items: baseline; gap: 0.35rem;
+  padding-block: 0.75rem 0.3rem; min-height: 2.75rem;
+  text-decoration: none;
+  font-stretch: 68%; font-weight: 700; font-size: 0.84rem; letter-spacing: 0.09em; text-transform: uppercase; line-height: 1.2;
+  border-bottom: 3px solid transparent;
+  transition: border-color 0.15s ease;
+}
+.menu-n { font-family: var(--f-mono); font-stretch: 100%; font-weight: 400; font-size: 0.7rem; letter-spacing: 0.02em; color: var(--terra-txt); }
+.menu a:hover { border-bottom-color: var(--mel); }
+.menu a[aria-current='page'] { border-bottom-color: var(--tinta); }
+.prancha { padding-top: 1rem; }
+
 .rodape { border-top: 2px solid var(--tinta); margin-top: 4rem; }
 .rodape .wrap { padding-block: 1.4rem 2.2rem; display: grid; gap: 0.5rem; }
 .rodape p { font-size: 0.9rem; max-width: 70ch; }
+.rodape-links { display: flex; flex-wrap: wrap; gap: 0 1.2rem; margin-top: 0.4rem; font-size: 0.9rem; }
+.rodape-links a { display: inline-block; padding-block: 0.5rem; text-underline-offset: 3px; }
+.rodape-links a:hover { color: var(--terra-txt); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

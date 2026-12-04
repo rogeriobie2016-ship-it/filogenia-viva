@@ -1,0 +1,195 @@
+---
+import Base from '../layouts/Base.astro';
+import grupos from '../../data/agrupamentos.json';
+import { bicho } from '../lib/bichos.js';
+import '../styles/paginas.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const NOME = { caba: 'Caba-tatu', formiga: 'Formiga', abelha: 'Abelha' };
+const porNinho = grupos.modos.find((m) => m.id === 'ninho') ?? grupos.modos[0];
+---
+<Base
+  titulo="O projeto"
+  descricao="Filogenia Viva: como contar a história evolutiva da vida com a biodiversidade amazônica, os conhecimentos dos povos tradicionais e as tecnologias imersivas."
+  prancha="Prancha II · O projeto"
+>
+  <article class="pag wrap">
+    <header class="pag-topo">
+      <h1 class="longo">Como contar a história evolutiva da vida?</h1>
+      <div class="pag-lado">
+        <p class="caps">A pergunta de partida</p>
+        <p class="lede">Como contar essa história usando a biodiversidade amazônica, os conhecimentos dos povos tradicionais e as tecnologias imersivas? O Filogenia Viva responde com uma árvore que se pode percorrer: a dos Hymenoptera, a ordem das abelhas, das formigas e das vespas.</p>
+      </div>
+    </header>
+
+    <section class="sec">
+      <div class="sec-cab">
+        <p class="leg">§ 1</p>
+        <h2>Duas perdas que acontecem juntas</h2>
+      </div>
+      <div class="prosa">
+        <p class="grande">Espécies desaparecem com as mudanças climáticas e a perda de habitat. Com elas desaparecem os nomes, as histórias e as línguas que as descrevem.</p>
+        <p>A extinção também é uma perda cultural. O projeto nasce dessa constatação e trata os dois lados como um problema só: conhecer um inseto é conhecer também o que se diz dele.</p>
+      </div>
+      <aside class="sec-margem">
+        <div class="nota">
+          <p class="leg">Nota 1 · O grupo</p>
+          <p>Os Hymenoptera somam mais de 153 mil espécies descritas e cerca de 280 milhões de anos de história (Peters et al., 2017).</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="sec">
+      <div class="sec-cab">
+        <p class="leg">§ 2</p>
+        <h2>Dois conhecimentos que raramente se encontram</h2>
+      </div>
+      <div class="prosa">
+        <p>A ciência descreve o parentesco entre as espécies com árvores filogenéticas, representações abstratas e difíceis de ler fora da academia. Boa parte desse conhecimento circula em periódicos especializados e em inglês, e a língua segue como barreira concreta de acesso à ciência (Amano; González-Varo; Sutherland, 2016).</p>
+        <p>Ao mesmo tempo, povos e comunidades da Amazônia mantêm sistemas próprios de nomear e classificar esses insetos. Entre os Kayapó, Posey (1981) descreveu uma classificação em que os insetos sociais, e as vespas em particular, têm forte significado cultural. Camargo e Posey (1990) mostraram que esse conhecimento também é detalhado para as abelhas sem ferrão.</p>
+        <p>Os nomes populares guardam essa história: “caba” tem origem tupi, “marimbondo” vem do quimbundo, e a caba-tatu, <i class="sci">Synoeca surinama</i> (Linnaeus), é assim chamada porque seu ninho lembra a carapaça de um tatu.</p>
+      </div>
+      <aside class="sec-margem">
+        <div class="nota">
+          <p class="leg">Nota 2 · As vespas</p>
+          <p>Lembradas quase só pela ferroada, as vespas também fazem controle biológico, polinização, decomposição e dispersão de sementes (Brock; Cini; Sumner, 2021).</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="sec larga">
+      <div class="sec-cab">
+        <p class="leg">§ 3</p>
+        <h2>O princípio: lado a lado</h2>
+      </div>
+      <div class="prosa">
+        <p>Duas referências orientam o desenho. Escobar (2018) propõe o design ontológico e o pluriverso, um mundo em que caibam muitos mundos: aquilo que projetamos também nos projeta. Krenak (2019, 2022) critica a ideia de uma humanidade separada da natureza e defende que o futuro é ancestral.</p>
+        <p class="grande">A classificação científica não aparece como a versão incontestável, com os saberes tradicionais servindo de ilustração. As classificações ficam lado a lado.</p>
+        <p>No jogo, quem visita alterna entre a árvore construída com DNA e morfologia e outros modos de agrupar os mesmos animais: pelo ninho, pela ferroada, pela vida em grupo, pelo nome.</p>
+
+        <figure class="figura">
+          <div class="lado-a-lado">
+            <div class="painel">
+              <h3 class="caps">Pela árvore do DNA</h3>
+              <div class="painel-corpo">
+                <div>
+                  <div class="mini-trio">
+                    {['caba', 'formiga', 'abelha'].map((k) => (
+                      <div><Fragment set:html={bicho(k, 'riso', { decorativo: true })} /><span class="caps">{NOME[k]}</span></div>
+                    ))}
+                  </div>
+                  <svg class="mini-ramo" viewBox="0 0 300 92" aria-hidden="true">
+                    <path d="M150,4 C150,22 192,20 200,36" />
+                    <path d="M250,4 C250,22 208,20 200,36" />
+                    <path d="M200,36 C199,52 153,52 125,61" />
+                    <path d="M50,4 C50,33 98,52 125,61" />
+                    <path d="M125,61 V84" />
+                    <circle cx="200" cy="36" r="9" /><text x="200" y="39.3">1</text>
+                    <circle cx="125" cy="61" r="9" /><text x="125" y="64.3">2</text>
+                  </svg>
+                </div>
+                <p class="mini-leg"><span><b>1</b> Formigas + Apoidea</span><span><b>2</b> Aculeata</span></p>
+                <p>Formiga e abelha dividem o ancestral comum mais recente (Peters et al., 2017).</p>
+              </div>
+            </div>
+            <div class="painel">
+              <h3 class="caps">Pelo ninho</h3>
+              <div class="painel-corpo">
+                <ul class="mini-grupos">
+                  {porNinho.grupos.map((g) => (
+                    <li>
+                      <Fragment set:html={bicho(g.membros[0].quem, 'riso', { decorativo: true })} />
+                      <span><b class="caps">{g.titulo}</b><small>{g.membros.map((m) => `${NOME[m.quem]}: ${m.nota}`).join('; ')}</small></span>
+                    </li>
+                  ))}
+                </ul>
+                <p>Cada um constrói de um jeito: aqui os três ficam em grupos separados.</p>
+              </div>
+            </div>
+          </div>
+          <figcaption class="leg">Fig. 1 · Os mesmos três insetos, agrupados de dois modos. {grupos.aviso}</figcaption>
+        </figure>
+
+        <p><a href={base}>Jogar a Árvore viva e trocar de modo</a></p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-cab">
+        <p class="leg">§ 4</p>
+        <h2>Como o projeto trabalha</h2>
+      </div>
+      <div class="prosa">
+        <p>O trabalho adota a pesquisa-criação, organizada em cinco frentes.</p>
+        <ol class="frentes">
+          <li>
+            <h3 class="caps">Curadoria científica</h3>
+            <p>As espécies são escolhidas a partir de hipóteses filogenéticas publicadas. As vespas são o grupo modelo, e a estrutura criada para elas poderá ser estendida a formigas, abelhas e outros grupos, com especialistas de cada um.</p>
+          </li>
+          <li>
+            <h3 class="caps">Captura e modelagem</h3>
+            <p>Espécimes de coleção serão registrados por macrofotografia com empilhamento de foco. As imagens alimentarão modelos tridimensionais e testes de 3D Gaussian splatting (Kerbl et al., 2023).</p>
+          </li>
+          <li>
+            <h3 class="caps">Design da experiência</h3>
+            <p>A instalação proposta combina um elemento físico, um ninho, com uma camada digital acessada pelo celular de quem visita, em WebXR, sem instalar aplicativo.</p>
+          </li>
+          <li>
+            <h3 class="caps">Camada de saberes</h3>
+            <p>A primeira etapa é bibliográfica: o levantamento de nomes populares já registrados. A escuta direta de comunidades fica para uma fase posterior.</p>
+          </li>
+          <li>
+            <h3 class="caps">Avaliação</h3>
+            <p>Os protótipos serão testados com visitantes e estudantes em sessões de jogo observadas.</p>
+          </li>
+        </ol>
+      </div>
+      <aside class="sec-margem">
+        <div class="nota">
+          <p class="leg">Nota 3 · Consentimento</p>
+          <p>A escuta de comunidades seguirá o consentimento livre, prévio e informado e os princípios CARE de governança de dados indígenas (Carroll et al., 2020): as comunidades decidem o que pode ser mostrado e são creditadas e remuneradas.</p>
+        </div>
+        <div class="nota">
+          <p class="leg">Nota 4 · Museu</p>
+          <p>O projeto dialoga com a trajetória de inovação em comunicação da ciência na Amazônia, como a do Museu Paraense Emílio Goeldi (Macedo; Martins, 2024).</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="sec larga">
+      <div class="sec-cab">
+        <p class="leg">§ 5</p>
+        <h2>O que existe hoje</h2>
+      </div>
+      <div class="prosa">
+        <p>O projeto está em fase de concepção e prototipagem. Esta é a situação de cada parte.</p>
+        <div class="estado">
+          <div class="feito">
+            <h3 class="caps">Feito</h3>
+            <ul>
+              <li>Versão web do jogo Árvore viva, <a href={base}>na capa deste site</a></li>
+              <li>Desenho do <a href={`${base}jogos/`}>catálogo de cinco jogos</a></li>
+              <li>Narrativa infantil “A caba-tatu e o ninho na mangueira”, escrita por um dos autores e ainda inédita</li>
+            </ul>
+          </div>
+          <div class="andando">
+            <h3 class="caps">Em desenvolvimento</h3>
+            <ul>
+              <li>Modelo tridimensional da caba-tatu e do ninho</li>
+              <li>Modo em realidade aumentada da Árvore viva</li>
+              <li>Jogos 2 a 5 do catálogo</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="caps">Próximos passos</h3>
+            <ul>
+              <li>Concluir o protótipo</li>
+              <li>Testar com visitantes e estudantes</li>
+              <li>Construir, com parceiros, as condições para uma instalação física</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+</Base>

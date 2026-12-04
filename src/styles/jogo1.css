@@ -1,6 +1,6 @@
 /* Capa e Jogo 1 (Árvore viva) */
 
-.capa { padding-block: 2rem 0; }
+.capa { padding-block: 1rem 0; }
 .capa-topo { display: grid; gap: 1.2rem 2.5rem; margin-bottom: 1.9rem; }
 .capa h1 {
   font-family: var(--f-display);
@@ -189,7 +189,7 @@
   .no-nome { font-size: 0.88rem; }
 }
 @media (min-width: 62rem) {
-  .capa { padding-top: 2.6rem; }
+  .capa { padding-top: 1.4rem; }
   .capa-topo { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: end; margin-bottom: 2.4rem; }
   .capa h1 { font-size: clamp(7rem, 11.5vw, 11rem); }
   .passo { padding: 2.2rem 2.4rem 2.4rem; }

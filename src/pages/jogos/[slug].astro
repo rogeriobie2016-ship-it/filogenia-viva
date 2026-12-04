@@ -1,0 +1,104 @@
+---
+import Base from '../../layouts/Base.astro';
+import catalogo from '../../../data/jogos.json';
+import { emblema } from '../../lib/emblemas.js';
+import '../../styles/paginas.css';
+
+export function getStaticPaths() {
+  return catalogo.jogos.map((j) => ({ params: { slug: j.slug } }));
+}
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const lista = catalogo.jogos;
+const i = lista.findIndex((j) => j.slug === Astro.params.slug);
+const j = lista[i];
+const anterior = lista[i - 1];
+const proximo = lista[i + 1];
+const jogavel = j.selos.some((s) => s.tipo === 'jogavel');
+---
+<Base
+  titulo={`${j.nome} · Jogo ${j.numero}`}
+  descricao={`${j.nome}: ${j.mecanica}`}
+  prancha={`Prancha III · Jogo ${j.numero} de ${lista.length}`}
+>
+  <article class="pag wrap">
+    <header class="jogo-topo">
+      <h1>{j.nome}</h1>
+      <figure class="jogo-fig">
+        <div set:html={emblema(j.emblema)} />
+        <figcaption class="leg">Fig. 1 · Emblema do jogo {j.numero}</figcaption>
+      </figure>
+      <div class="jogo-meta">
+        <p class="caps">{j.formato}</p>
+        <p class="lede">{j.resumo}</p>
+        <div class="selos">
+          {j.selos.map((s) => <span class:list={['carimbo', 'caps', s.tipo === 'jogavel' ? 'mata' : 'dev']}>{s.texto}</span>)}
+        </div>
+        {j.acao && <p><a class="btn caps" href={base + j.acao.caminho}>{j.acao.texto}</a></p>}
+        {!jogavel && <p>Ainda não há versão jogável deste jogo.</p>}
+      </div>
+    </header>
+
+    <section class="sec">
+      <div class="sec-cab">
+        <p class="leg">§ 1</p>
+        <h2>{j.passos_titulo}</h2>
+      </div>
+      <div class="prosa">
+        <ol class="passos">
+          {j.passos.map((p) => <li><span>{p}</span></li>)}
+        </ol>
+        {j.exemplo && (
+          <div class="nota">
+            <p class="leg">{j.exemplo_titulo}</p>
+            <p set:html={j.exemplo} />
+          </div>
+        )}
+      </div>
+      <aside class="sec-margem">
+        <div class="nota">
+          <p class="leg">No Quadro 1 do resumo</p>
+          <dl class="quadro">
+            <div><dt class="caps">Mecânica</dt><dd>{j.mecanica}</dd></div>
+            <div><dt class="caps">Conhecimento mobilizado</dt><dd>{j.conhecimento}</dd></div>
+          </dl>
+        </div>
+      </aside>
+    </section>
+
+    <section class="sec">
+      <div class="sec-cab">
+        <p class="leg">§ 2</p>
+        <h2>Em que pé está</h2>
+      </div>
+      <div class="prosa">
+        <div class="estado">
+          <div class="feito">
+            <h3 class="caps">Feito</h3>
+            <ul>{j.existe.map((e) => <li>{e}</li>)}</ul>
+          </div>
+          <div>
+            <h3 class="caps">Falta</h3>
+            <ul>{j.falta.map((f) => <li>{f}</li>)}</ul>
+          </div>
+        </div>
+      </div>
+      <aside class="sec-margem">
+        <div class="nota cuidado">
+          <p class="leg">Cuidado científico</p>
+          <p>{j.cuidado}</p>
+        </div>
+      </aside>
+    </section>
+
+    <nav class="vizinhos" aria-label="Outros jogos do catálogo">
+      {anterior && (
+        <a href={`${base}jogos/${anterior.slug}/`}><span class="leg">Jogo {anterior.numero}, anterior</span><b>{anterior.nome}</b></a>
+      )}
+      <a href={`${base}jogos/`}><span class="leg">Prancha III</span><b>Catálogo</b></a>
+      {proximo && (
+        <a class="prox" href={`${base}jogos/${proximo.slug}/`}><span class="leg">Jogo {proximo.numero}, próximo</span><b>{proximo.nome}</b></a>
+      )}
+    </nav>
+  </article>
+</Base>
