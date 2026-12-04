@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Filogenia Viva · JECCTI Amazônia 2026</title>
+<style>
+:root{--ink:#111;--gray:#434343;--soft:#6b6b6b;--line:#434343;--caba:#F39200;--formiga:#E6007E;--abelha:#2DB34A;--roxo:#7B2D8E;--azul:#1E9BD7}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#1b1b1b;overflow:hidden}
+body{color:var(--gray);font:400 32px/1.35 'Trebuchet MS','Lucida Grande',Arial,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;background:#fff url(assets/fundo-jeccti-branco.png) center/100% 100% no-repeat;overflow:hidden}
+#stage.fim{background-image:url(assets/fundo-jeccti-encerramento.png)}
+#tree{position:absolute;inset:0;width:1920px;height:1080px;transition:opacity .9s;pointer-events:none}
+#tree.live .hit{pointer-events:auto;cursor:pointer}
+#tree .br path{fill:none;stroke:var(--line);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .6s,opacity .6s}
+#tree .br path.hot{stroke:var(--caba);stroke-width:9}
+#tree .lf circle{fill:#9a9a9a;stroke:#fff;stroke-width:3}
+#tree .lf .n{font:700 38px 'Trebuchet MS',Arial,sans-serif;fill:var(--ink)}
+#tree .lf .s{font:italic 400 28px 'Trebuchet MS',Arial,sans-serif;fill:var(--soft)}
+#tree .lf .ring{fill:none;stroke-width:4}
+#tree .in text{font:400 24px 'Trebuchet MS',Arial,sans-serif;fill:var(--soft)}
+#tree .in circle{fill:var(--line)}
+#tree .cap text{font:400 24px 'Trebuchet MS',Arial,sans-serif;fill:var(--soft)}
+#tree.grp .br,#tree.grp .in,#tree.grp .lf,#tree.grp .cap{opacity:0}
+#tree g{transition:opacity .7s}
+@keyframes grow{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+#tree .br.grow path{stroke-dasharray:1;animation:grow 2.2s cubic-bezier(.45,0,.2,1) both}
+.sl{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .6s}
+.sl.on{opacity:1;pointer-events:auto}
+[data-from],[data-only]{opacity:0;transition:opacity .6s,transform .9s cubic-bezier(.65,0,.35,1);pointer-events:none}
+.show{opacity:1!important;pointer-events:auto!important}
+h1{font:700 96px/1 'Trebuchet MS',Arial,sans-serif;color:var(--gray);margin:0;text-align:center}
+h2{font:700 56px/1.1 'Trebuchet MS',Arial,sans-serif;color:var(--gray);margin:0}
+h3{font:700 36px/1.15 'Trebuchet MS',Arial,sans-serif;color:var(--gray);margin:0 0 6px}
+p{margin:0 0 16px}
+b{color:var(--ink)}
+.ref{font-size:22px;color:var(--soft)}
+.abs{position:absolute}
+.cred{position:absolute;left:0;bottom:0;right:0;font-size:15px;line-height:1.3;padding:3px 8px;background:rgba(255,255,255,.86);color:#222}
+.ph{position:absolute;overflow:hidden;background:#eee}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+ul{margin:0;padding:0;list-style:none}
+li{margin:0 0 16px;padding-left:34px;position:relative}
+li::before{content:"";position:absolute;left:4px;top:15px;width:14px;height:14px;border-radius:50%;background:var(--formiga)}
+li:nth-child(2)::before{background:var(--caba)}li:nth-child(3)::before{background:var(--abelha)}li:nth-child(4)::before{background:var(--roxo)}li:nth-child(5)::before{background:var(--azul)}
+button{font:700 24px 'Trebuchet MS',Arial,sans-serif;color:var(--gray);background:#fff;border:2px solid var(--gray);border-radius:40px;padding:8px 22px;cursor:pointer}
+button[aria-pressed=true]{background:var(--gray);color:#fff}
+.tag{display:inline-block;font-size:20px;font-weight:700;color:#fff;background:var(--formiga);border-radius:20px;padding:2px 14px;vertical-align:4px}
+.hot{position:absolute;border:3px dashed transparent;border-radius:12px;cursor:pointer;transition:border-color .3s,background .3s}
+.hot:hover,.hot:focus-visible{border-color:var(--formiga);background:rgba(230,0,126,.08)}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.5);opacity:.4}}
+.pin{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:4px solid var(--formiga);animation:pulse 1.8s ease-in-out infinite;cursor:pointer}
+.pinl{position:absolute;font:700 20px 'Trebuchet MS',Arial,sans-serif;color:var(--formiga);background:rgba(255,255,255,.9);padding:0 6px;border-radius:6px;cursor:pointer}
+#ficha{position:absolute;left:560px;top:250px;width:800px;background:#fff;border:3px solid var(--gray);border-radius:18px;padding:30px 36px;box-shadow:0 20px 60px rgba(0,0,0,.25);display:none;z-index:20}
+#ficha.on{display:block}
+#ficha h3{font-size:44px}
+#ficha .lg{font-style:italic;color:var(--soft);margin-bottom:14px}
+#ficha .nt{font-size:24px;border-top:2px solid #ddd;padding-top:12px;margin-top:12px}
+#ficha .x{position:absolute;right:18px;top:12px;font-size:20px;color:var(--soft)}
+#foot{position:absolute;left:40px;right:40px;top:1040px;display:flex;align-items:center;gap:16px;font-size:16px;color:#fff;opacity:.9;z-index:30}
+#dots{display:flex;gap:6px}
+#dots span{width:26px;height:5px;border-radius:3px;background:rgba(255,255,255,.4)}
+#dots span.on{background:#fff}
+#foot .sp{flex:1}
+#foot button{font-size:15px;padding:3px 12px;border-color:#fff;background:transparent;color:#fff}
+#foot button[aria-pressed=true]{background:#fff;color:#222}
+#notes{position:absolute;right:40px;bottom:130px;width:860px;background:rgba(255,255,255,.97);border:3px solid var(--gray);border-radius:14px;padding:22px 28px;font-size:25px;line-height:1.4;color:#111;display:none;z-index:40;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+#notes.on{display:block}
+#notes .t{font-size:21px;font-weight:700;color:var(--formiga);margin-bottom:8px;display:flex;justify-content:space-between}
+#notes .late{color:#c00}
+/* slide específico */
+.big{display:flex;gap:40px;margin:0 0 22px}
+.big strong{display:block;font:700 70px/1 'Trebuchet MS',Arial,sans-serif;color:var(--formiga)}
+.big div:nth-child(2) strong{color:var(--caba)}
+.big span{font-size:23px;display:block;margin-top:4px}
+#ghost{position:absolute;left:570px;top:215px;width:400px;height:300px;clip-path:ellipse(34% 33% at 60% 46%);opacity:0;transition:transform 1.5s cubic-bezier(.65,0,.35,1),opacity 1s;pointer-events:none}
+#ghost.over{opacity:.6;transform:translate(-504px,185px) rotate(80deg) scale(1.2)}
+.nm{display:block;font:700 34px/1.1 'Trebuchet MS',Arial,sans-serif;color:var(--gray);margin:0 0 16px;padding-left:30px;position:relative}
+.nm::before{content:"";position:absolute;left:0;top:9px;width:18px;height:18px;border-radius:50%;background:var(--c,#999)}
+.nm small{display:block;font:400 20px 'Trebuchet MS',Arial,sans-serif;color:var(--soft)}
+#sy ellipse{opacity:0;transition:opacity .5s;fill-opacity:.38;stroke-width:5}
+#sy .on ellipse{opacity:1}
+#sy rect{fill:transparent;cursor:pointer}
+#sy .tip{fill:none;stroke-width:5;opacity:0;transition:opacity .4s}
+#sy .on .tip{opacity:1}
+#grp{position:absolute;left:900px;top:300px;width:950px}
+#grp .q{font:700 40px/1.1 'Trebuchet MS',Arial,sans-serif;color:var(--gray);margin:0 0 18px}
+#grp .gs{display:flex;gap:18px;align-items:stretch}
+#grp .g{flex:1;border:3px solid var(--gray);border-radius:16px;padding:16px 18px}
+#grp .g h4{font:700 26px/1.15 'Trebuchet MS',Arial,sans-serif;margin:0 0 12px;color:var(--ink)}
+#grp .m{font-size:21px;line-height:1.25;margin:0 0 10px;padding-left:26px;position:relative}
+#grp .m::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:50%;background:var(--c)}
+#grp .m b{display:block;font-size:25px}
+#modes{position:absolute;left:900px;top:215px;display:flex;gap:10px;flex-wrap:wrap}
+#zoomNest{position:absolute;left:70px;top:205px;width:400px;height:740px;overflow:hidden;border-radius:10px}
+#zoomNest img{width:100%;height:100%;object-fit:cover;transform-origin:43% 42%;transition:transform 5s cubic-bezier(.5,0,.3,1),filter 5s}
+#zoomNest.in img{transform:scale(5)}
+#qr{width:170px;height:170px}
+#qr img,#qr canvas{width:170px!important;height:170px!important}
+#qr2 img,#qr2 canvas{width:230px!important;height:230px!important}
+.fimtx #contatos b{color:#fff}
+#rings circle{fill:none;stroke-width:8;opacity:0;transition:opacity .8s,r 1.2s cubic-bezier(.2,.7,.2,1)}
+#rings circle.show{opacity:1}
+#rings text{font:700 26px 'Trebuchet MS',Arial,sans-serif;opacity:0;transition:opacity .8s}
+#rings text.show{opacity:1}
+.fimtx{position:absolute;left:0;right:0;top:330px;text-align:center}
+.fimtx h2{font-size:72px;margin-bottom:22px}
+.fimtx p{font-size:36px}
+#stage .fimtx #contatos b{color:#111}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+<svg id="tree" viewBox="-133 -933 3200 1800" aria-label="Árvore filogenética simplificada dos Hymenoptera">
+  <g class="br grow" id="br"></g><g class="in" id="in"></g><g class="lf" id="lf"></g><g class="cap" id="cap"></g>
+</svg>
+
+<!-- 1 CAPA -->
+<section class="sl" data-i="0">
+  <h1 class="abs" style="left:0;right:0;top:185px">FILOGENIA VIVA:</h1>
+  <h2 class="abs" style="left:110px;right:110px;top:300px;text-align:center;font-size:50px">Jogos e mídias imersivas para contar a evolução de abelhas, formigas e vespas em diálogo com os saberes tradicionais da Amazônia</h2>
+  <div class="abs" style="right:80px;top:560px;text-align:right;font-size:38px;line-height:1.35;color:#111;font-family:Arial,sans-serif">
+    Antônio Rogério Bié de Moura <span class="ref" style="font-size:26px">(ASU)</span><br>
+    Melquisedeque Valente <span class="ref" style="font-size:26px">(UFPA, MPEG, UC Davis)</span><br>
+    Lívia Pires do Prado <span class="ref" style="font-size:26px">(ITV, MPEG)</span><br>
+    Nonny de la Peña <span class="ref" style="font-size:26px">(ASU)</span>
+  </div>
+</section>
+
+<!-- 2 FILOGENIA + HYMENOPTERA -->
+<section class="sl" data-i="1">
+  <div data-only="0" class="abs" style="inset:0">
+    <h2 class="abs" style="left:80px;top:135px">Filogenia</h2>
+    <p class="abs" style="left:84px;top:200px;width:800px;font-size:38px;line-height:1.25">investiga como diferentes organismos estão relacionados ao longo do tempo, desde ancestrais comuns até espécies atuais</p>
+    <div class="abs" id="tol" style="left:130px;top:470px;width:680px;height:476px">
+      <img src="assets/arvore-da-vida.png" alt="Árvore filogenética da vida: Bacteria, Archaea e Eukaria" style="width:100%;height:100%;transform-origin:83% 39%;transition:transform 1.4s cubic-bezier(.65,0,.35,1)">
+      <span class="pin" id="pinH" style="left:83%;top:39%" title="Abrir a árvore dos Hymenoptera"></span>
+      <span class="pinl" id="pinL" style="left:70%;top:24%">Hymenoptera</span>
+    </div>
+    <h2 class="abs" style="left:1010px;top:135px">Hymenoptera</h2>
+    <p class="abs" style="left:1010px;top:200px;width:850px;font-size:38px;line-height:1.25">Ordem de insetos que agrupa as abelhas, vespas e formigas</p>
+    <div class="abs" style="left:1010px;top:340px;width:850px;height:454px">
+      <img src="assets/pranchas-hymenoptera.jpg" alt="Pranchas: abelha, vespas e formigas" style="width:100%;height:100%">
+      <span class="hot" data-ficha="abelhas" style="left:0;top:0;width:36%;height:50%" title="Ficha das abelhas" tabindex="0"></span>
+      <span class="hot" data-ficha="vespidae" style="left:36%;top:0;width:30%;height:50%" title="Ficha das vespas" tabindex="0"></span>
+      <span class="hot" data-ficha="vespidae" style="left:0;top:50%;width:36%;height:50%" title="Ficha das vespas" tabindex="0"></span>
+      <span class="hot" data-ficha="formigas" style="left:36%;top:50%;width:30%;height:50%" title="Ficha das formigas" tabindex="0"></span>
+      <span class="hot" data-ficha="vespidae" style="left:66%;top:0;width:34%;height:100%" title="Ficha das vespas" tabindex="0"></span>
+    </div>
+    <p class="abs ref" style="left:1010px;top:806px;width:850px;font-size:18px">Clique em uma prancha para abrir a ficha. Imagens do rascunho original da apresentação, fontes a confirmar.</p>
+  </div>
+  <div data-only="1" class="abs" style="left:80px;top:135px;width:740px">
+    <h2 style="margin-bottom:26px">Hymenoptera: insetos megadiversos</h2>
+    <div class="big">
+      <div><strong>153 mil+</strong><span>espécies descritas</span></div>
+      <div><strong>~280 Ma</strong><span>de história evolutiva</span></div>
+    </div>
+    <p style="font-size:29px">A vida social (eussocialidade) surgiu <b>mais de uma vez</b>. A maioria das espécies é <b>solitária</b>. <span class="ref">Peters et al., 2017</span></p>
+    <p style="font-size:29px">Vespas <b>polinizam, controlam populações, decompõem e dispersam sementes</b>. <span class="ref">Brock; Cini; Sumner, 2021</span></p>
+    <p style="font-size:29px">Esse conhecimento fica preso em periódicos em inglês. <span class="ref">Amano et al., 2016</span></p>
+    <p class="ref" style="font-size:19px;margin-top:18px">Clique em um ramo da árvore para abrir a ficha.</p>
+  </div>
+  <div data-only="2" class="abs" style="left:160px;right:160px;top:400px;text-align:center">
+    <h2 style="font-size:100px;line-height:1.1">Como tornar esse conhecimento acessível?</h2>
+  </div>
+</section>
+
+<!-- 3 CABA-TATU: NOMES -->
+<section class="sl" data-i="2">
+  <h2 class="abs" style="left:70px;top:132px">A caba-tatu, <i>Synoeca surinama</i></h2>
+  <div class="ph" style="left:70px;top:215px;width:470px;height:627px"><img src="assets/ninho-fechado.jpg" alt="Ninho da caba-tatu em um tronco, com vespas no topo" style="object-position:40% 55%"><span class="cred">Foto: acervo do projeto Filogenia Viva</span></div>
+  <div class="ph" id="tatuBox" style="left:570px;top:215px;width:400px;height:300px;cursor:pointer" title="Clique: o casco do tatu sobre o ninho"><img src="assets/tatu-foto.jpg" alt="Tatu"><span class="cred">Foto: Alejandro Sosa, via threadreaderapp. Clique no tatu.</span></div>
+  <div class="ph" style="left:570px;top:545px;width:400px;height:297px;background:#fff"><img src="assets/ninho-estrutura-wenzel.png" alt="Desenho da estrutura do ninho de Synoeca: entrada, favos e envelope" style="object-position:85% 50%"><span class="cred">Estrutura do ninho de <i>Synoeca</i>. Wenzel, 2020 (de Jeanne)</span></div>
+  <img id="ghost" src="assets/tatu-foto.jpg" alt="">
+  <p class="abs ref" style="left:70px;top:852px;width:900px;font-size:20px" data-from="1">O envelope do ninho lembra o casco do tatu: daí o nome.</p>
+  <p class="abs" style="left:1010px;top:215px;width:850px;font-size:34px;line-height:1.2">Nomes populares na América Latina pela semelhança com o casco do tatu</p>
+  <svg class="abs" id="sa" style="left:1010px;top:330px;width:400px;height:569px" viewBox="520 170 520 740" aria-label="Mapa da América do Sul">
+    <image href="assets/mapa-filogenia-synoeca_Viana-Duran-Menezes-2024.png" x="0" y="0" width="1187" height="909"/>
+    <rect x="930" y="570" width="270" height="340" fill="#fff"/>
+    <g id="pins"></g>
+  </svg>
+  <p class="abs ref" style="left:1010px;top:903px;width:860px;font-size:16px">Mapa: recorte de Viana, Duran e Menezes (2024), PLOS ONE, CC BY. Pontos dos nomes: aproximados.</p>
+  <div class="abs" id="names" style="left:1440px;top:340px;width:430px"></div>
+  <p class="abs" style="left:1440px;top:800px;width:430px;font-size:22px" data-from="6"><b>caba</b> vem do tupi<br><b>marimbondo</b> vem do quimbundo</p>
+</section>
+
+<!-- 4 SYNOECA: MAPA + FILOGENIA -->
+<section class="sl" data-i="3">
+  <h2 class="abs" style="left:70px;top:128px">A caba-tatu, <i>Synoeca surinama</i></h2>
+  <div class="abs" style="left:74px;top:215px;width:730px;font-size:31px">
+    <p>Ocorre em quase toda a América do Sul.</p>
+    <p>Presente no cotidiano das comunidades tradicionais da Amazônia, principalmente pelo comportamento de defesa da colônia.</p>
+    <p>As espécies de <i>Synoeca</i> ocupam <b>climas diferentes</b> e têm <b>distribuição separada geograficamente</b>. <span class="ref">Viana, Duran e Menezes, 2024</span></p>
+    <p>Os Kayapó têm classificação própria dos insetos, com as vespas em destaque. <span class="ref">Posey, 1981</span></p>
+    <p id="syName" style="font:italic 700 40px 'Trebuchet MS',Arial,sans-serif;color:var(--ink);min-height:50px"></p>
+  </div>
+  <svg class="abs" id="sy" style="left:905px;top:192px;width:980px;height:751px" viewBox="0 0 1187 909" aria-label="Filogenia e mapa de ocorrência das espécies de Synoeca">
+    <image href="assets/mapa-filogenia-synoeca_Viana-Duran-Menezes-2024.png" width="1187" height="909"/>
+  </svg>
+  <p class="abs ref" style="left:74px;top:908px;width:740px;font-size:17px">Figura: Viana, Duran e Menezes (2024), PLOS ONE, CC BY. Passe pelos ramos para acender a área de cada espécie (realce aproximado).</p>
+</section>
+
+<!-- 5 METODOLOGIA -->
+<section class="sl" data-i="4">
+  <p class="abs" style="left:70px;top:128px;font-size:24px;font-weight:700;color:var(--formiga)">Como tornar esse conhecimento acessível? Nossa proposta: jogos.</p>
+  <h2 class="abs" style="left:70px;top:165px">Como desenhamos o jogo</h2>
+  <div class="abs" style="left:74px;top:250px;width:760px;font-size:27px;line-height:1.3">
+    <p><b>Adiar o fim do mundo</b> <span class="ref">Krenak, 2019</span><br>Cada jogo conta mais uma história. Quando uma espécie some, somem nomes e histórias.</p>
+    <p><b>Futuro ancestral</b> <span class="ref">Krenak, 2022</span><br>O tempo profundo da árvore encontra a memória de quem convive com esses insetos.</p>
+    <p><b>Pluriverso</b> <span class="ref">Escobar, 2018</span><br>Nenhuma classificação é a oficial. As comunidades co-desenham regras e nomes.</p>
+    <p style="font-size:23px;border-top:2px solid #ddd;padding-top:12px"><b>CLPI e princípios CARE:</b> <span id="care"></span></p>
+  </div>
+  <div id="modes"></div>
+  <div id="grp" data-from="1"></div>
+</section>
+
+<!-- 6 GAUSSIAN SPLATTING -->
+<section class="sl" data-i="5">
+  <h2 class="abs" style="left:70px;top:132px">Como capturamos: Gaussian splatting</h2>
+  <ul class="abs" style="left:74px;top:225px;width:1000px;font-size:30px;line-height:1.3">
+    <li>Em vez de malha de triângulos, a cena vira <b>milhões de pequenas manchas 3D semitransparentes</b> (elipsoides com cor e transparência).</li>
+    <li>Elas são <b>otimizadas a partir de muitas fotos</b> do objeto, tiradas de vários ângulos.</li>
+    <li>Renderiza <b>em tempo real no navegador e no celular</b> e preserva texturas finas, como o papel do ninho e os pelos da vespa.</li>
+    <li>Para inseto, foto comum não basta: <b>captura macro dedicada, 50 a 200 fotos com empilhamento de foco</b>. Fotos de artigos e da internet não servem.</li>
+  </ul>
+  <p class="abs ref" style="left:74px;top:880px;width:1000px">Fluxo previsto: macrofotografia com empilhamento de foco, Blender e Gaussian splatting.</p>
+  <canvas class="abs" id="splat" width="700" height="800" style="left:1150px;top:130px;width:700px;height:800px"></canvas>
+  <p class="abs ref" style="left:1150px;top:915px;width:700px;font-size:17px;text-align:center">Animação ilustrativa (não é uma captura real)</p>
+</section>
+
+<!-- 7 NINHO -->
+<section class="sl" data-i="6">
+  <h2 class="abs" style="left:70px;top:132px">Demo imersiva: entrar no ninho <span class="tag">em construção</span></h2>
+  <div id="zoomNest"><img src="assets/ninho-aberto.jpg" alt="Ninho da caba-tatu aberto, com vespas"><span class="cred">Foto: acervo do projeto Filogenia Viva</span></div>
+  <div class="abs" style="left:500px;top:215px;width:370px;font-size:25px;line-height:1.3">
+    <p>A câmera entra pela abertura do ninho e percorre o interior.</p>
+    <p>Ao lado: <b>cena em Gaussian splatting</b>, navegável. Arraste para girar.</p>
+    <p>Próximo passo: captura macro da caba-tatu e do ninho com o Melqui.</p>
+    <p class="ref">Arquitetura de ninhos: Wenzel, 2020.</p>
+    <p class="ref" style="font-size:17px">Se a cena não abrir: superspl.at/scene/a54d382b</p>
+  </div>
+  <iframe id="splatScene" class="abs" title="Cena em Gaussian splatting (SuperSplat)" allow="fullscreen; xr-spatial-tracking" style="left:900px;top:205px;width:960px;height:740px;border:3px solid var(--gray);border-radius:12px;background:#111"></iframe>
+</section>
+
+<!-- 8 JOGOS -->
+<section class="sl" data-i="7">
+  <h2 class="abs" style="left:70px;top:125px;font-size:46px">Protótipos dos jogos <span class="tag">protótipo em desenvolvimento</span></h2>
+  <iframe id="game" class="abs" title="Jogo 1, Árvore viva: Quem veio primeiro?" style="left:60px;top:192px;width:1240px;height:756px;border:3px solid var(--gray);border-radius:12px;background:#fff"></iframe>
+  <div class="abs" style="left:1335px;top:192px;width:540px">
+    <h3>Catálogo</h3>
+    <ul style="font-size:24px;line-height:1.25">
+      <li><b>Árvore viva</b> (RA): quem veio primeiro?</li>
+      <li><b>Quem é essa caba?</b> pistas taxonômicas e populares</li>
+      <li><b>Nomes que voam</b>: científicos e populares</li>
+      <li><b>Memória do ninho</b>: cartas, analógico</li>
+      <li><b>Quem você salva?</b> relógio climático</li>
+    </ul>
+    <div style="display:flex;gap:18px;align-items:center;margin-top:14px">
+      <div id="qr"></div>
+      <p style="font-size:20px;margin:0">Site do projeto:<br><b style="font-size:17px;word-break:break-all">rogeriobie2016-ship-it.github.io/filogenia-viva</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 ESCALABILIDADE -->
+<section class="sl" data-i="8">
+  <h2 class="abs" style="left:70px;top:132px">Escalabilidade: do ninho para fora</h2>
+  <svg class="abs" id="rings" style="left:40px;top:200px;width:800px;height:750px" viewBox="-400 -375 800 750"></svg>
+  <div class="abs" style="left:870px;top:215px;width:990px;font-size:26px;line-height:1.28">
+    <p data-from="1"><b style="color:var(--formiga)">1. Celular.</b> WebXR no navegador, sem instalar app. Qualquer visitante, qualquer escola com um celular.</p>
+    <p data-from="2"><b style="color:var(--caba)">2. Escola.</b> Parte do catálogo funciona sem internet e em cartas (Memória do ninho), pensada para escolas ribeirinhas do Marajó.</p>
+    <p data-from="3"><b style="color:var(--abelha)">3. Museu.</b> Proposta de instalação imersiva no Museu Goeldi (conceito, ainda não acordado): ninho físico ampliado no centro, a árvore projetada em volta, camada de RA no celular e um percurso que termina no Quem você salva?</p>
+    <p data-from="4"><b style="color:var(--roxo)">4. Rede.</b> Começar por quem já está perto: Museu Goeldi (LabCom, educação, comunicação), ASU, UC Davis, Guardiões do Marajó. Conversas possíveis: Atlas Imaginário, Amazônia (Gabriela Bilá, MIT Media Lab), Meriti Lab e Matematicando.</p>
+    <p data-from="5"><b style="color:var(--azul)">5. Outros grupos.</b> O mesmo método serve para formigas e abelhas, com os próximos especialistas, e para outros biomas.</p>
+  </div>
+  <p class="abs ref" style="left:870px;top:905px;width:990px;font-size:19px">Propostas, conversas e próximos passos. Nenhuma parceria, instalação ou acordo está firmado.</p>
+</section>
+
+<!-- 10 GUARDIÕES DO MARAJÓ -->
+<section class="sl" data-i="9">
+  <h2 class="abs" style="left:70px;top:132px">Guardiões do Marajó</h2>
+  <div class="abs" style="left:74px;top:240px;width:1100px;font-size:36px;line-height:1.3">
+    <p>Projeto de educação em <b>escolas ribeirinhas do Marajó</b>, ligado ao coautor Melquisedeque Valente.</p>
+    <p>A narrativa infantil <b>“A caba-tatu e o ninho na mangueira”</b> se passa no Marajó.</p>
+    <p>É por onde pensamos os jogos que funcionam sem internet e em cartas.</p>
+    <!-- Melqui: completar aqui com dados do projeto (sem inventar números, escolas ou datas) ou cortar o slide -->
+  </div>
+  <svg class="abs" style="left:1330px;top:230px;width:420px;height:680px" viewBox="0 0 200 380" aria-label="Ninho da caba-tatu, ilustração"><g id="nestArt"></g></svg>
+</section>
+
+<!-- 11 PRÓXIMOS PASSOS -->
+<section class="sl" data-i="10">
+  <div data-only="0" class="abs" style="inset:0">
+    <h2 class="abs" style="left:70px;top:132px">Próximos passos</h2>
+    <ul class="abs" style="left:74px;top:230px;width:1000px;font-size:33px;line-height:1.28">
+      <li>Captura macro da caba-tatu e do ninho com o Melqui (Gaussian splatting).</li>
+      <li>Concluir o protótipo e testá-lo com visitantes e estudantes.</li>
+      <li>Proposta de instalação para o Museu Goeldi.</li>
+      <li>Escuta com comunidades, com CLPI, depois do levantamento bibliográfico.</li>
+      <li>Trazer especialistas de formigas e abelhas.</li>
+    </ul>
+    <p class="abs" style="left:74px;top:770px;width:1050px;font:italic 700 46px/1.15 'Trebuchet MS',Arial,sans-serif;color:var(--formiga)">O que vocês mudariam antes de consolidarmos a proposta?</p>
+  </div>
+  <div data-only="1" class="fimtx">
+    <h2>Obrigado!</h2>
+    <p>O que vocês mudariam antes de consolidarmos a proposta?</p>
+    <div style="display:flex;gap:50px;justify-content:center;align-items:center;margin-top:34px;text-align:left">
+      <div style="background:#fff;padding:10px;border:3px solid #434343;border-radius:14px"><div id="qr2" style="width:230px;height:230px"></div></div>
+      <div><p style="font-size:30px;margin:0 0 10px"><b>Site do projeto</b><br>rogeriobie2016-ship-it.github.io/filogenia-viva</p><div id="contatos" style="font-size:23px;line-height:1.45"></div></div>
+    </div>
+  </div>
+</section>
+
+<div id="ficha" role="dialog" aria-live="polite"><span class="x">Esc fecha</span><h3 id="fN"></h3><div class="lg" id="fL"></div><div id="fT"></div><div class="nt" id="fO"></div></div>
+<div id="foot"><div id="dots"></div><span class="sp"></span><span>← → navegar · N notas · S som · G agrupar · F tela cheia</span><button id="bSnd" aria-pressed="false">Som da mata</button></div>
+<div id="notes"><div class="t"><span id="nT"></span><span id="clk">0:00 de 9:30</span></div><div id="nB"></div></div>
+</div>
+
+<script>
+{
+const TREE={
+  "titulo": "Árvore simplificada dos Hymenoptera",
+  "fonte": "Peters et al. (2017)",
+  "como_editar": "Cada nó tem id (sem espaços nem acentos), nome, legenda e texto. Nós internos têm a lista 'filhos'. Campos opcionais: 'cientifico' e 'autor' (o nome científico sai em itálico), 'popular', 'nota', 'eussocial' (true marca grupos com espécies eussociais), 'destaque' (true marca os três grupos do jogo) e 'figura' (caba, formiga ou abelha). A ordem dos filhos é a ordem em que aparecem na árvore, de cima para baixo.",
+  "raiz": {
+    "id": "hymenoptera",
+    "nome": "Hymenoptera",
+    "legenda": "Raiz da árvore, cerca de 280 milhões de anos",
+    "texto": "Abelhas, formigas e vespas: mais de 153 mil espécies descritas. É uma das ordens megadiversas de insetos.",
+    "nota": "A vida social em colônias surgiu mais de uma vez nesta árvore, de forma independente. A maioria das abelhas e vespas é solitária.",
+    "filhos": [
+      {
+        "id": "vespas-serra",
+        "nome": "Vespas-serra",
+        "legenda": "Linhagens mais antigas (Symphyta, um grupo não natural)",
+        "texto": "Não têm a cintura fina. As larvas da maioria se alimentam de plantas. Ajudam a imaginar como eram os primeiros himenópteros."
+      },
+      {
+        "id": "apocrita",
+        "nome": "Apocrita",
+        "legenda": "O ramo da cintura fina",
+        "texto": "A ligação estreita entre tórax e abdômen dá flexibilidade ao corpo. Vespas, formigas e abelhas herdaram esse traço.",
+        "filhos": [
+          {
+            "id": "parasitoides",
+            "nome": "Vespas parasitoides",
+            "legenda": "Uma diversidade enorme, ainda pouco conhecida",
+            "texto": "Põem ovos em outros artrópodes, e as larvas se desenvolvem neles. Muitas são usadas no controle biológico de pragas."
+          },
+          {
+            "id": "aculeata",
+            "nome": "Aculeata",
+            "legenda": "Os himenópteros com ferrão",
+            "texto": "O ferrão é um ovipositor modificado: por isso só as fêmeas ferroam. Deste ramo saem as vespas sociais, as formigas e as abelhas.",
+            "nota": "A vida social em colônias surgiu mais de uma vez nesta árvore, de forma independente. A maioria das abelhas e vespas é solitária.",
+            "filhos": [
+              {
+                "id": "vespidae",
+                "nome": "Vespidae",
+                "popular": "caba-tatu",
+                "cientifico": "Synoeca surinama",
+                "autor": "(Linnaeus)",
+                "legenda": "A família da caba-tatu, vespa social amazônica",
+                "texto": "A caba-tatu constrói um ninho de papel, feito de fibra vegetal mastigada. O envelope lembra a carapaça de um tatu, daí o nome popular. Vespas também controlam lagartas e outros insetos.",
+                "eussocial": true,
+                "destaque": true,
+                "figura": "caba"
+              },
+              {
+                "id": "formigas-apoidea",
+                "nome": "Formigas + Apoidea",
+                "legenda": "Um ancestral comum mais recente",
+                "texto": "Pela árvore do DNA, formigas e abelhas são mais aparentadas entre si do que com as vespas sociais da família da caba-tatu (Peters et al., 2017).",
+                "filhos": [
+                  {
+                    "id": "formigas",
+                    "nome": "Formigas",
+                    "popular": "Formicidae",
+                    "legenda": "Formicidae, todas as espécies conhecidas vivem em colônias",
+                    "texto": "Reciclam matéria orgânica, arejam o solo e dispersam sementes. Nelas, a vida social surgiu de forma independente da das vespas e da das abelhas.",
+                    "eussocial": true,
+                    "destaque": true,
+                    "figura": "formiga"
+                  },
+                  {
+                    "id": "apoidea",
+                    "nome": "Apoidea",
+                    "legenda": "Vespas apoides e abelhas",
+                    "texto": "As abelhas surgiram de dentro deste grupo de vespas caçadoras. Por parentesco, toda abelha é um tipo de vespa.",
+                    "filhos": [
+                      {
+                        "id": "vespas-apoides",
+                        "nome": "Vespas apoides",
+                        "legenda": "Caçadoras, quase todas solitárias",
+                        "texto": "Abastecem os ninhos com presas para as larvas. São as parentes mais próximas das abelhas."
+                      },
+                      {
+                        "id": "abelhas",
+                        "nome": "Abelhas",
+                        "popular": "Anthophila",
+                        "legenda": "Anthophila, a maioria é solitária",
+                        "texto": "Trocaram a caça por pólen e néctar e se tornaram polinizadoras. Só parte delas é social, como as abelhas sem ferrão, que os Kayapó reconhecem e nomeiam em detalhe (Camargo; Posey, 1990).",
+                        "eussocial": true,
+                        "destaque": true,
+                        "figura": "abelha"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+};
+const AGR={
+  "como_editar": "Cada modo tem id, nome, pergunta e grupos. Cada grupo tem titulo e membros. Em 'quem' use caba, formiga ou abelha. Só entram nomes populares já publicados.",
+  "aviso": "Nenhum agrupamento é o certo: cada um responde a uma pergunta diferente.",
+  "care": "Nesta fase usamos só nomes populares já publicados. Classificações de comunidades entram apenas com consentimento livre, prévio e informado e seguindo os princípios CARE de governança de dados indígenas (Carroll et al., 2020).",
+  "modos": [
+    {
+      "id": "ninho",
+      "nome": "Ninho",
+      "pergunta": "Onde mora e com o que constrói?",
+      "grupos": [
+        { "titulo": "Ninho de papel", "membros": [ { "quem": "caba", "nota": "fibra vegetal mastigada" } ] },
+        { "titulo": "Ninho no solo, na madeira ou em plantas", "membros": [ { "quem": "formiga", "nota": "depende da espécie" } ] },
+        { "titulo": "Ninho de cera, de resina, no solo ou em cavidades", "membros": [ { "quem": "abelha", "nota": "depende da espécie" } ] }
+      ]
+    },
+    {
+      "id": "ferroada",
+      "nome": "Ferroada",
+      "pergunta": "Ferroa ou não ferroa?",
+      "grupos": [
+        { "titulo": "Ferroam", "membros": [ { "quem": "caba", "nota": "só as fêmeas, com o ovipositor modificado" }, { "quem": "abelha", "nota": "muitas espécies, só as fêmeas" } ] },
+        { "titulo": "Mordem ou ferroam", "membros": [ { "quem": "formiga", "nota": "depende da espécie" } ] },
+        { "titulo": "Não ferroam", "membros": [ { "quem": "abelha", "nota": "abelhas sem ferrão, que têm o ferrão atrofiado" } ] }
+      ]
+    },
+    {
+      "id": "vida",
+      "nome": "Vida em grupo",
+      "pergunta": "Vive em colônia ou sozinha?",
+      "grupos": [
+        { "titulo": "Sempre em colônia", "membros": [ { "quem": "formiga", "nota": "todas as espécies conhecidas" } ] },
+        { "titulo": "Às vezes em colônia", "membros": [ { "quem": "caba", "nota": "a caba-tatu é social, mas a maioria das vespas é solitária" }, { "quem": "abelha", "nota": "a maioria das abelhas é solitária" } ] }
+      ]
+    },
+    {
+      "id": "nome",
+      "nome": "Nome",
+      "pergunta": "De onde vem o nome?",
+      "grupos": [
+        { "titulo": "“Caba”, do tupi, e “marimbondo”, do quimbundo", "membros": [ { "quem": "caba", "nota": "caba-tatu: o ninho lembra a carapaça de um tatu" } ] },
+        { "titulo": "Nomes em levantamento", "membros": [ { "quem": "formiga", "nota": "levantamento bibliográfico em andamento" }, { "quem": "abelha", "nota": "levantamento bibliográfico em andamento" } ] }
+      ]
+    }
+  ]
+};
+const GAME_URL='../index.html#jogo';
+const SPLAT_URL='https://superspl.at/s?id=a54d382b';
+// Contatos do encerramento: preencha ig, in (LinkedIn) e email. Campo vazio não aparece.
+const CONTATOS=[
+ {nome:'Antônio Rogério Bié de Moura',ig:'',in:'',email:''},
+ {nome:'Melquisedeque Valente',ig:'',in:'',email:''},
+ {nome:'Lívia Pires do Prado',ig:'',in:'',email:''},
+ {nome:'Nonny de la Peña',ig:'',in:'',email:''}
+];
+const SITE_URL='https://rogeriobie2016-ship-it.github.io/filogenia-viva/';
+const SVGNS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const el=(t,a,p)=>{const e=document.createElementNS(SVGNS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const COR={caba:'#F39200',formiga:'#E6007E',abelha:'#2DB34A'};
+const NOME={caba:'caba-tatu',formiga:'formigas',abelha:'abelhas'};
+
+/* ---------- árvore (mesma topologia de data/tree.json) ---------- */
+const leaves=[],nodes={};
+(function walk(n,d,par){n.d=d;n.par=par;nodes[n.id]=n;
+  if(n.filhos){n.filhos.forEach(c=>walk(c,d+1,n));n.y=n.filhos.reduce((s,c)=>s+c.y,0)/n.filhos.length;n.x=40+d*165}
+  else{n.y=60+leaves.length*100;n.x=900;leaves.push(n)}})(TREE.raiz,0,null);
+const br=$('br'),paths={};
+el('path',{d:`M-40 ${TREE.raiz.y}H40`,pathLength:1},br);
+for(const id in nodes){const n=nodes[id];if(!n.filhos)continue;
+  for(const c of n.filhos)paths[c.id]=el('path',{d:`M${n.x} ${n.y}V${c.y}H${c.x}`,pathLength:1,style:`animation-delay:${n.d*.35}s`},br);
+  const g=el('g',{class:'hit'},$('in'));el('circle',{cx:n.x,cy:n.y,r:9},g);
+  const t=el('text',{x:n.x+12,y:n.y-14},g);t.textContent=n.nome;g.addEventListener('click',()=>ficha(n.id))}
+for(const n of leaves){const g=el('g',{class:'hit',transform:`translate(${n.x} ${n.y})`},$('lf'));
+  const c=el('circle',{r:n.destaque?17:10},g);if(n.destaque)c.style.fill=COR[n.figura];
+  if(n.eussocial)el('circle',{class:'ring',r:26,stroke:COR[n.figura]||'#999'},g);
+  const t=el('text',{x:42,y:n.cientifico?0:13},g);const a=el('tspan',{class:'n'},t);a.textContent=n.nome;
+  if(n.cientifico){const b=el('tspan',{class:'s',x:42,dy:32},t);b.textContent=(n.popular?n.popular+', ':'')+n.cientifico}
+  g.addEventListener('click',()=>ficha(n.id))}
+{const c=$('cap');const a=el('text',{x:-40,y:650},c);a.textContent='◎ grupos com espécies eussociais: a vida social surgiu mais de uma vez';
+ const b=el('text',{x:-40,y:686},c);b.textContent='Árvore simplificada a partir de '+TREE.fonte+', sem escala de tempo'}
+function hot(id){for(const k in paths)paths[k].classList.remove('hot');let n=nodes[id];while(n&&n.par){paths[n.id].classList.add('hot');n=n.par}}
+function ficha(id){const n=nodes[id];if(!n)return;
+  $('fN').innerHTML=n.nome+(n.cientifico?` · <i>${n.cientifico}</i> ${n.autor||''}`:'');
+  $('fL').textContent=n.legenda||'';$('fT').textContent=n.texto||'';$('fO').textContent=n.nota||'';$('fO').style.display=n.nota?'':'none';
+  $('ficha').classList.add('on');hot(id)}
+function closeFicha(){$('ficha').classList.remove('on');hot(null)}
+$('ficha').onclick=closeFicha;
+document.querySelectorAll('[data-ficha]').forEach(h=>{h.onclick=()=>ficha(h.dataset.ficha);h.onkeydown=e=>{if(e.key==='Enter')ficha(h.dataset.ficha)}});
+
+/* ---------- agrupamentos (data/agrupamentos.json) ---------- */
+let mode='arvore';
+$('care').textContent=AGR.care;
+function drawModes(){const m=$('modes');m.innerHTML='';
+  const mk=(id,nome)=>{const b=document.createElement('button');b.textContent=nome;b.setAttribute('aria-pressed',mode===id);b.onclick=()=>{setMode(id)};m.appendChild(b)};
+  mk('arvore','Árvore do DNA');AGR.modos.forEach(x=>mk(x.id,x.nome))}
+function setMode(id){mode=id;drawModes();const g=$('grp'),tr=$('tree');
+  if(id==='arvore'){g.classList.remove('show');if(cur===4)tr.classList.remove('grp');return}
+  const md=AGR.modos.find(x=>x.id===id);
+  g.innerHTML=`<p class="q">${md.pergunta}</p><div class="gs">`+md.grupos.map(G=>`<div class="g"><h4>${G.titulo}</h4>`+G.membros.map(M=>`<div class="m" style="--c:${COR[M.quem]}"><b>${NOME[M.quem]}</b>${M.nota}</div>`).join('')+`</div>`).join('')+`</div><p class="ref" style="margin-top:16px;font-size:21px">${AGR.aviso}</p>`;
+  g.classList.add('show');tr.classList.add('grp')}
+
+/* ---------- nomes populares e pinos ---------- */
+const NAMES=[['cachicamas','#E6007E',[722,252]],['carachupa','#F39200',[600,452]],['armadilhas','#7B2D8E',null],['conchajonas','#1E9BD7',null],['caba-tatu','#2DB34A',[800,350]],['marimbondo-tatu','#c8102e',[880,545]]];
+NAMES.forEach(([n,c,p],k)=>{const s=document.createElement('span');s.className='nm';s.dataset.from=k+2;s.style.setProperty('--c',c);s.innerHTML='“'+n+'”'+(p?'':'<small>local a confirmar</small>');$('names').appendChild(s);
+  if(p){const g=el('g',{'data-from':k+2},$('pins'));el('circle',{cx:p[0],cy:p[1],r:17,fill:c,stroke:'#fff','stroke-width':5},g);
+    const t=el('text',{x:p[0]+26,y:p[1]+10,'font-size':30,'font-weight':700,fill:'#fff',stroke:'#000','stroke-width':6,'paint-order':'stroke','font-family':'Trebuchet MS,Arial'},g);t.textContent=n}});
+$('tatuBox').onclick=()=>{if(cur===2)go(2,step>=1?0:1)};
+
+/* ---------- Synoeca: ramos acendem áreas ---------- */
+const SY=[['Synoeca ilheensis','#3fcf9a',297,[[975,480,48,115]]],['Synoeca surinama','#fff',390,[[805,400,245,195]]],['Synoeca septentrionalis','#8B0A1E',483,[[430,150,160,75],[628,255,75,80]]],
+  ['Synoeca cyanea','#B8589A',576,[[862,592,112,82]]],['Synoeca chalibea','#F58A1F',668,[[685,425,190,75]]],['Synoeca virginea','#2FB8C4',760,[[640,360,115,105]]]];
+const syG=SY.map(([n,c,y,es],k)=>{const g=el('g',{},$('sy'));es.forEach(e=>el('ellipse',{cx:e[0],cy:e[1],rx:e[2],ry:e[3],fill:c,stroke:c},g));
+  el('rect',{class:'tip',x:338,y:y-26,width:230,height:52,rx:26,stroke:c==='#fff'?'#111':c},g);const r=el('rect',{x:180,y:y-45,width:400,height:90},g);
+  r.addEventListener('mouseenter',()=>sy(k));r.addEventListener('click',()=>sy(k));return g});
+function sy(k){syG.forEach((g,i)=>g.classList.toggle('on',i===k));$('syName').textContent=k>=0?SY[k][0]:''}
+
+/* ---------- ilustrações originais ---------- */
+function nestArt(s){el('path',{d:'M-10 34C50 18 140 44 210 22',stroke:'#7A6548','stroke-width':11,fill:'none','stroke-linecap':'round'},s);
+ el('path',{d:'M72 40C38 120 34 270 74 340Q100 368 126 340C166 270 162 120 128 40Z',fill:'#CDBE9C'},s);
+ for(let y=70;y<=330;y+=26){const h=Math.sin(Math.PI*(y-30)/330);const w=26+60*Math.pow(h,.7);el('path',{d:`M${100-w} ${y}Q100 ${y+14} ${100+w} ${y}`,stroke:'#8C7A58','stroke-width':4,fill:'none'},s)}
+ el('ellipse',{cx:100,cy:346,rx:12,ry:6,fill:'#3B3020'},s)}
+nestArt($('nestArt'));
+{const s=$('rings');const cs=['#E6007E','#F39200','#2DB34A','#7B2D8E','#1E9BD7'],ls=['Celular','Escola','Museu','Rede','Outros grupos'];
+ cs.forEach((c,k)=>{const r=95+k*62;el('circle',{r,stroke:c,'data-from':k+1},s);const t=el('text',{x:0,y:-r+34,'text-anchor':'middle',fill:c,'data-from':k+1},s);t.textContent=ls[k]});
+ const g=el('g',{transform:'translate(-36 -70) scale(.36)'},s);nestArt(g)}
+
+/* ---------- splat: pontos que formam o ninho ---------- */
+let spAnim=0;
+function splat(){const cv=$('splat'),x=cv.getContext('2d'),W=700,H=800,P=[];cancelAnimationFrame(spAnim);
+  const rc=['#E6007E','#F39200','#2DB34A','#7B2D8E','#1E9BD7','#FFD400'];
+  for(let i=0;i<2600;i++){let ty=Math.random(),hw=.34*Math.pow(Math.sin(Math.PI*ty),.7),tx=(Math.random()*2-1)*hw;
+    const band=Math.sin(ty*70+tx*4)>.2,sh=1-Math.abs(tx)/(hw+.001)*.45,b=(band?150:185)*sh;
+    P.push({sx:Math.random()*W,sy:Math.random()*H,tx:W/2+tx*W*.95,ty:60+ty*680,c0:rc[i%6],c1:`rgb(${b+20|0},${b|0},${b*.72|0})`,r:3+Math.random()*6,d:Math.random()*.45})}
+  const t0=performance.now(),D=RM?1:4200;
+  (function fr(now){const k=Math.min(1,(now-t0)/D);x.clearRect(0,0,W,H);x.fillStyle='#b9a98c';x.globalAlpha=.9*k;x.fillRect(40,0,90,H);
+    for(const p of P){let u=Math.max(0,Math.min(1,(k-p.d)/.55));u=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+      x.globalAlpha=.55;x.fillStyle=u>.8?p.c1:p.c0;x.beginPath();x.ellipse(p.sx+(p.tx-p.sx)*u,p.sy+(p.ty-p.sy)*u,p.r*(1.6-.6*u),p.r*(1-.3*u),p.d*9,0,7);x.fill()}
+    x.globalAlpha=1;if(k<1)spAnim=requestAnimationFrame(fr)})(t0)}
+
+/* ---------- roteiro ---------- */
+const FULL=[-1050,-370,2460],COVER=[-133,-933,3200],VESP=[380,60,1100],HID=[-1050,-370,2460];
+const S=[
+ {steps:0,t:'0:30',cam:()=>[COVER,.4],n:'Apresente os autores e a pergunta: como contar a história evolutiva da vida usando a biodiversidade amazônica, os saberes tradicionais e as tecnologias imersivas?'},
+ {steps:2,t:'1:00',cam:s=>s===1?[FULL,1]:[s===2?COVER:FULL,0],n:'Filogenia e Hymenoptera (slide do Melqui). Avance uma vez: zoom na árvore da vida e abre a árvore dos Hymenoptera, com 153 mil+ espécies, ~280 milhões de anos, eussocialidade mais de uma vez, maioria solitária. Vespas polinizam, controlam, decompõem, dispersam. Conhecimento preso em inglês. Avance de novo: a pergunta do Melqui.'},
+ {steps:7,t:'1:00',cam:()=>[VESP,0],n:'Caba-tatu, Synoeca surinama. Primeiro avanço: o casco do tatu vai para cima do ninho (origem do nome). Depois, um nome por avanço: cachicamas, carachupa, armadilhas, conchajonas, caba-tatu, marimbondo-tatu. Caba vem do tupi, marimbondo do quimbundo. Pontos no mapa são aproximados; armadilhas e conchajonas estão sem local confirmado.'},
+ {steps:6,t:'0:45',cam:()=>[VESP,0],n:'Cada avanço acende uma espécie de Synoeca no mapa. As espécies ocupam climas diferentes e têm distribuição separada (Viana, Duran e Menezes, 2024). Kayapó: classificação própria, vespas em destaque (Posey, 1981). Da tese do Melqui, só o que ele autorizar.'},
+ {steps:1,t:'1:00',cam:()=>[FULL,1],n:'Metodologia. Krenak (2019): cada jogo conta mais uma história. Krenak (2022): futuro ancestral. Escobar (2018): nenhuma classificação é a oficial. Avance ou aperte G: a árvore vira agrupamentos. Troque o modo nos botões (Ninho, Ferroada, Vida em grupo, Nome). CLPI e CARE.'},
+ {steps:0,t:'1:00',cam:()=>[VESP,0],n:'Como capturamos: macro com empilhamento de foco, Blender, Gaussian splatting. A animação é ilustrativa, não é captura real. Foto de artigo não serve: precisa de 50 a 200 fotos macro.'},
+ {steps:1,t:'1:00',cam:()=>[VESP,0],n:'Demo em construção. Avance: a foto dá zoom na abertura do ninho. Ao lado, a cena em Gaussian splatting (SuperSplat): arraste para girar. Depois de mexer na cena, tire o mouse de cima dela para as setas voltarem a passar os slides. Diga que a captura macro com o Melqui é o próximo passo. Arquitetura: Wenzel, 2020.'},
+ {steps:0,t:'1:15',cam:()=>[FULL,0],n:'Jogo 1 ao vivo: jogue um par de "Quem veio primeiro?". Depois cite o catálogo: Árvore viva (RA), Quem é essa caba?, Nomes que voam, Memória do ninho (cartas), Quem você salva? QR leva ao site. Depois de clicar no jogo, as setas continuam passando os slides.'},
+ {steps:5,t:'1:15',cam:()=>[FULL,0],n:'Parte principal. Um anel por avanço: celular, escola, museu, rede, outros grupos. Fale direto com Meriti Lab e Matematicando, que estão na sala. Tudo é proposta ou conversa, nada firmado.'},
+ {steps:0,t:'0:30',cam:()=>[FULL,0],n:'Guardiões do Marajó: só o confirmado. Projeto de educação em escolas ribeirinhas do Marajó, ligado ao Melqui; a narrativa da caba-tatu se passa lá. Melqui pode completar na fala. Sem números, escolas ou datas.'},
+ {steps:2,t:'0:15',cam:s=>[COVER,s?0:.25],n:'Próximos passos e a pergunta ao GT: o que vocês mudariam antes de consolidarmos a proposta? Agradeça a CAPES, o CNPq e os coautores. Avance: tela com o QR do site e os contatos. Avance de novo: tela de encerramento do JECCTI.'}
+];
+const sls=[...document.querySelectorAll('.sl')];
+$('dots').innerHTML=S.map(()=>'<span></span>').join('');
+const dots=[...$('dots').children];
+const tree=$('tree');let cam=COVER.slice(),cur=-1,step=0,anim=0,t0=0,tSlide=0;
+function fly(to){const from=cam.slice(),s0=performance.now(),D=RM?1:1500;cancelAnimationFrame(anim);
+  const ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  const f=now=>{const k=ez(Math.min(1,(now-s0)/D));cam=from.map((v,i)=>v+(to[i]-v)*k);
+    tree.setAttribute('viewBox',`${cam[0]} ${cam[1]} ${cam[2]} ${cam[2]*.5625}`);if(k<1)anim=requestAnimationFrame(f)};
+  anim=requestAnimationFrame(f)}
+function go(i,st,quiet){i=Math.max(0,Math.min(S.length-1,i));st=Math.max(0,Math.min(S[i].steps,st||0));
+  const changed=i!==cur;if(!changed&&st===step)return;cur=i;step=st;const s=S[i];closeFicha();
+  sls.forEach((e,k)=>e.classList.toggle('on',k===i));dots.forEach((e,k)=>e.classList.toggle('on',k<=i));
+  sls[i].querySelectorAll('[data-from]').forEach(e=>e.classList.toggle('show',st>=+e.dataset.from));
+  sls[i].querySelectorAll('[data-only]').forEach(e=>e.classList.toggle('show',st===+e.dataset.only));
+  const [v,o]=s.cam(st);fly(v);tree.style.opacity=o;tree.classList.toggle('live',o===1);
+  // ganchos por parada
+  $('tol').firstElementChild.style.transform=(i===1&&st>=1)?'scale(7)':'';
+  $('ghost').classList.toggle('over',i===2&&st>=1);
+  sy(i===3?st-1:-1);
+  if(i===4){setMode(st>=1?(mode==='arvore'?'ninho':mode):'arvore')}else{tree.classList.remove('grp');if(changed)mode='arvore'}
+  if(i===5&&changed)splat();
+  $('zoomNest').classList.toggle('in',i===6&&st>=1);
+  if(i===7&&!$('game').src)$('game').src=GAME_URL;
+  if(i===6&&!$('splatScene').src)$('splatScene').src=SPLAT_URL;
+  $('stage').classList.toggle('fim',i===10&&st===2);
+  $('foot').style.display='flex';
+  if(changed){tSlide=Date.now();if(!quiet)buzz()}
+  $('nT').textContent=`Parada ${i+1} de ${S.length}${s.steps?` · passo ${st}/${s.steps}`:''} · alvo ${s.t}`;$('nB').textContent=s.n;
+  const h='#p'+(i+1);if(location.hash!==h)history.replaceState(null,'',h);
+  if(i>0&&!t0)t0=Date.now()}
+function next(){step<S[cur].steps?go(cur,step+1):go(cur+1,0)}
+function prev(){step>0?go(cur,step-1):go(cur-1,0)}
+const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+setInterval(()=>{if(!t0)return;const s=Math.floor((Date.now()-t0)/1000),p=Math.floor((Date.now()-tSlide)/1000);
+  const c=$('clk');c.textContent=`nesta ${mmss(p)} · total ${mmss(s)} de 9:30`;c.classList.toggle('late',s>570)},500);
+
+/* ---------- som da mata (gerado no navegador) ---------- */
+let ac=null,master=null,on=false;
+const R=(a,b)=>a+Math.random()*(b-a);
+function initAudio(){
+  ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
+  const len=ac.sampleRate*4,buf=ac.createBuffer(2,len,ac.sampleRate);
+  for(let c=0;c<2;c++){const d=buf.getChannelData(c);let last=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+.02*w)/1.02;d[i]=last*3.2}}
+  const n=ac.createBufferSource();n.buffer=buf;n.loop=true;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=650;
+  const ng=ac.createGain();ng.gain.value=.5;n.connect(lp).connect(ng).connect(master);n.start();
+  const co=ac.createOscillator();co.type='sawtooth';co.frequency.value=4300;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=4300;bp.Q.value=6;
+  const am=ac.createGain();am.gain.value=0;const lfo=ac.createOscillator();lfo.frequency.value=34;const lg=ac.createGain();lg.gain.value=.5;lfo.connect(lg).connect(am.gain);
+  const cg=ac.createGain();cg.gain.value=0;co.connect(bp).connect(am).connect(cg).connect(master);co.start();lfo.start();
+  (function swell(){const t=ac.currentTime,d=R(5,9);cg.gain.cancelScheduledValues(t);cg.gain.setValueAtTime(0,t);cg.gain.linearRampToValueAtTime(R(.02,.045),t+d*.6);cg.gain.linearRampToValueAtTime(0,t+d);setTimeout(swell,(d+R(4,12))*1000)})();
+  (function cricket(){const t=ac.currentTime;for(let k=0;k<3;k++){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=5200;const s=t+k*.07;
+    g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.012,s+.01);g.gain.linearRampToValueAtTime(0,s+.05);o.connect(g).connect(master);o.start(s);o.stop(s+.06)}
+    setTimeout(cricket,R(600,1400))})();
+  (function bird(){const t=ac.currentTime,base=R(1500,2700),p=ac.createStereoPanner();p.pan.value=R(-.8,.8);p.connect(master);
+    const notes=Math.floor(R(2,5));for(let k=0;k<notes;k++){const o=ac.createOscillator(),g=ac.createGain(),s=t+k*R(.18,.3);
+      o.frequency.setValueAtTime(base,s);o.frequency.exponentialRampToValueAtTime(base*R(1.2,1.6),s+.1);o.frequency.exponentialRampToValueAtTime(base*.8,s+.28);
+      g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.035,s+.03);g.gain.exponentialRampToValueAtTime(.0001,s+.3);o.connect(g).connect(p);o.start(s);o.stop(s+.32)}
+    setTimeout(bird,R(2500,8000))})();
+  (function whistle(){const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(720,t);o.frequency.linearRampToValueAtTime(790,t+1.3);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.02,t+.3);g.gain.linearRampToValueAtTime(0,t+1.4);o.connect(g).connect(master);o.start(t);o.stop(t+1.5);setTimeout(whistle,R(12000,22000))})();
+}
+function buzz(){if(!on||!ac)return;const t=ac.currentTime,o=ac.createOscillator(),v=ac.createOscillator(),vg=ac.createGain(),f=ac.createBiquadFilter(),g=ac.createGain(),p=ac.createStereoPanner();
+  o.type='sawtooth';o.frequency.value=205;v.frequency.value=11;vg.gain.value=10;v.connect(vg).connect(o.frequency);f.type='lowpass';f.frequency.value=1300;
+  p.pan.setValueAtTime(-.7,t);p.pan.linearRampToValueAtTime(.7,t+1.4);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.25);g.gain.linearRampToValueAtTime(0,t+1.4);
+  o.connect(f).connect(g).connect(p).connect(master);o.start(t);v.start(t);o.stop(t+1.5);v.stop(t+1.5)}
+function sound(){try{if(!ac)initAudio();if(ac.state==='suspended')ac.resume();on=!on;master.gain.setTargetAtTime(on?.7:0,ac.currentTime,.6);$('bSnd').setAttribute('aria-pressed',on)}catch(e){$('bSnd').textContent='Som indisponível'}}
+
+/* ---------- controles ---------- */
+$('bSnd').onclick=sound;
+$('pinH').onclick=$('pinL').onclick=()=>go(1,1);
+function key(e){const k=e.key;if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
+  else if(k==='Escape')closeFicha();
+  else if(k==='s'||k==='S')sound();
+  else if(k==='n'||k==='N')$('notes').classList.toggle('on');
+  else if(k==='g'||k==='G'){if(cur===4)go(4,step?0:1);else go(4,1)}
+  else if(k==='f'||k==='F'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(_){}}
+  else if(k==='Home')go(0,0);else if(k==='End')go(S.length-1,0)}
+addEventListener('keydown',key);
+$('game').addEventListener('load',()=>{try{$('game').contentWindow.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft','PageDown','PageUp'].includes(e.key)||'nNsSfF'.includes(e.key))key(e)})}catch(_){}});
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);$('stage').style.transform=`scale(${k}) translate(-50%,-50%)`}
+addEventListener('resize',fit);fit();
+const fromHash=()=>{const m=location.hash.match(/^#p(\d+)$/);return m?+m[1]-1:0};
+addEventListener('hashchange',()=>go(fromHash(),0,true));
+$('contatos').innerHTML=CONTATOS.map(c=>{const p=[c.ig&&'Instagram '+c.ig,c.in&&'LinkedIn '+c.in,c.email].filter(Boolean);return p.length?`<div><b>${c.nome}</b> · ${p.join(' · ')}</div>`:''}).join('');
+document.querySelectorAll('iframe').forEach(f=>f.addEventListener('mouseleave',()=>{f.blur();window.focus()}));
+drawModes();go(fromHash(),0,true);
+{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+ s.onload=()=>{try{new QRCode($('qr'),{text:SITE_URL,width:170,height:170});new QRCode($('qr2'),{text:SITE_URL,width:230,height:230})}catch(_){}};document.head.appendChild(s)}
+}
+</script>
+</body>
+</html>
