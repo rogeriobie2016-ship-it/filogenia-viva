@@ -74,6 +74,26 @@ const cards = REFS.map(r => `<div class="rc" tabindex="0" role="button" data-v="
 ` + h.slice(ci);
 }
 
+// ---------- capa: clique no ninho solta um enxame que cobre a tela e troca de slide ----------
+cut('function voa(){', "$('capaNinho').addEventListener('click',voa);", `function voa(){if(voa.on)return;if(RM){if(cur===0)next();return}voa.on=1;buzz();
+ const NS='http://www.w3.org/2000/svg',sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','0 0 1920 1080');sv.id='enx';
+ const bg=document.createElementNS(NS,'rect');bg.setAttribute('width',1920);bg.setAttribute('height',1080);bg.setAttribute('fill','#e2a22b');bg.style.opacity=0;bg.style.transition='opacity .55s ease-in .5s';sv.appendChild(bg);
+ $('stage').appendChild(sv);const ws=[];
+ for(let k=0;k<120;k++){const r=Math.random()*360,w=wasp(sv,0,0,0,1);w.removeAttribute('transform');
+  w.style.transform='translate(1552px,800px) rotate('+r+'deg) scale(.15)';
+  w.style.transition='transform '+(.55+Math.random()*.6)+'s cubic-bezier(.3,0,.2,1) '+(Math.random()*.4)+'s';
+  ws.push([w,-60+Math.random()*2040,-60+Math.random()*1200,r+(Math.random()*240-120),1+Math.random()*1.7])}
+ sv.getBoundingClientRect();
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{bg.style.opacity=1;ws.forEach(a=>{a[0].style.transform='translate('+a[1]+'px,'+a[2]+'px) rotate('+a[3]+'deg) scale('+a[4]+')'})}));
+ setTimeout(()=>{if(cur===0)next()},1300);
+ setTimeout(()=>{sv.style.transition='opacity .7s ease-out,transform .7s ease-in';sv.style.opacity=0;sv.style.transform='scale(1.35)'},1550);
+ setTimeout(()=>{sv.remove();voa.on=0},2350)}
+`);
+{ const ci = h.lastIndexOf('</style>'); h = h.slice(0, ci) + `#enx{position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:50;pointer-events:none;transform-origin:50% 50%}
+#enx .wg{animation:flap .08s linear infinite alternate}
+#capaNinho text{animation:pulse 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:100% 50%}
+` + h.slice(ci); }
+
 const js = `<script>
 {const lb=document.getElementById('lb'),lf=document.getElementById('lbf');
  const fecha=()=>{lb.classList.remove('on');lf.src='about:blank'};
