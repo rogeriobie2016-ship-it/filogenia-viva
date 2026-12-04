@@ -182,6 +182,28 @@ iframe{border:2px solid var(--tinta)!important;border-radius:0!important;box-sha
 .fimtx h2{font-size:120px}
 .fimtx p{font-family:var(--f-grot)}
 #qrbox{background:var(--claro);border:2px solid var(--tinta);box-shadow:8px 8px 0 var(--terra)}
+
+/* ===== rodada 3: sem faixa de baixo, capa com ninho e vespas, slide de mídias ===== */
+#stage::after{display:none}
+#foot{color:var(--tinta2);font-family:var(--f-mono);font-size:14px;letter-spacing:.05em;text-transform:uppercase;opacity:.75}
+#dots span{background:rgba(22,19,14,.22)}#dots span.on{background:var(--tinta)}
+#foot button{font-size:14px;padding:3px 12px;border-color:var(--tinta);background:var(--claro);color:var(--tinta)}
+#foot button[aria-pressed=true]{background:var(--tinta);color:var(--claro)}
+.sl::before{content:"Fig. " counter(sl,decimal-leading-zero) " / 12 · Filogenia Viva"}
+.lede{font:400 46px/1.12 var(--f-display)!important;color:var(--tinta);margin-top:26px}
+a{color:var(--terra-txt);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+a:hover{background:var(--mel);color:var(--tinta)}
+#capaNinho{cursor:pointer}
+.wg{transform-box:fill-box;transform-origin:0% 60%}
+@keyframes flap{from{transform:scaleX(1)}to{transform:scaleX(.3)}}
+#capaNinho:hover .wg,.wasp.fly .wg{animation:flap .08s linear infinite alternate}
+.wasp>g.bd{transition:transform 1s cubic-bezier(.5,0,.8,.4)}
+.wasp.fly>g.bd{transform:translate(0,-520px)}
+.ux{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.ux div{background:var(--claro);border:2px solid var(--tinta);box-shadow:6px 6px 0 var(--mata);padding:16px 20px 18px;font-size:23px;line-height:1.28;cursor:pointer}
+.ux div strong{display:block;font:400 42px/1 var(--f-display);margin:0 0 8px}
+.ux div span{font:500 16px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--terra-txt);display:block;margin-bottom:4px}
+.midias li{margin-bottom:13px}
 </style>
 </head>
 <body>
@@ -194,26 +216,27 @@ iframe{border:2px solid var(--tinta)!important;border-radius:0!important;box-sha
 <section class="sl" data-i="0">
   <h1 class="abs" style="left:0;right:0;top:185px">FILOGENIA VIVA:</h1>
   <h2 class="abs" style="left:110px;right:110px;top:300px;text-align:center;font-size:50px">Jogos e mídias imersivas para contar a evolução de abelhas, formigas e vespas em diálogo com os saberes tradicionais da Amazônia</h2>
-  <div class="abs" style="right:80px;top:560px;text-align:right;font-size:38px;line-height:1.35;color:#16130e">
-    Antônio Rogério Bié de Moura <span class="ref" style="font-size:26px">(ASU)</span><br>
-    Melquisedeque Valente <span class="ref" style="font-size:26px">(UFPA, MPEG, UC Davis)</span><br>
-    Lívia Pires do Prado <span class="ref" style="font-size:26px">(ITV, MPEG)</span><br>
-    Nonny de la Peña <span class="ref" style="font-size:26px">(ASU)</span>
+  <div class="abs" style="right:80px;top:470px;text-align:right;font-size:34px;line-height:1.38;color:#16130e">
+    Antônio Rogério Bié de Moura <span class="ref" style="font-size:22px">(Arizona State University)</span><br>
+    Melquisedeque Valente <span class="ref" style="font-size:22px">(UFPA, MPEG, UC Davis)</span><br>
+    Lívia Pires do Prado <span class="ref" style="font-size:22px">(ITV, MPEG)</span><br>
+    Nonny de la Peña <span class="ref" style="font-size:22px">(Arizona State University)</span>
   </div>
+  <svg id="capaNinho" class="abs" style="left:1290px;top:668px;width:560px;height:290px" viewBox="0 0 560 290" role="button" tabindex="0" aria-label="Ninho da caba-tatu: clique para as vespas baterem as asas e seguir"><title>Clique no ninho</title><g id="capaNest" transform="translate(190 4) scale(.74)"></g><g id="capaWasps"></g><text x="545" y="282" text-anchor="end" style="font:500 15px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;fill:var(--terra-txt)">clique no ninho</text></svg>
 </section>
 
 <!-- 2 FILOGENIA + HYMENOPTERA -->
 <section class="sl" data-i="1">
   <div data-only="0" class="abs" style="inset:0">
     <h2 class="abs" style="left:80px;top:135px">Filogenia</h2>
-    <p class="abs" style="left:84px;top:200px;width:800px;font-size:38px;line-height:1.25">investiga como diferentes organismos estão relacionados ao longo do tempo, desde ancestrais comuns até espécies atuais</p>
+    <p class="abs lede" style="left:84px;top:200px;width:800px;">investiga como diferentes organismos estão relacionados ao longo do tempo, desde ancestrais comuns até espécies atuais</p>
     <div class="abs" id="tol" style="left:130px;top:470px;width:680px;height:476px">
       <img class="mul" src="assets/arvore-da-vida.png" alt="Árvore filogenética da vida: Bacteria, Archaea e Eukaria" style="width:100%;height:100%;transform-origin:83% 39%;transition:transform 1.4s cubic-bezier(.65,0,.35,1)">
       <span class="pin" id="pinH" style="left:83%;top:39%" title="Abrir a árvore dos Hymenoptera"></span>
       <span class="pinl" id="pinL" style="left:70%;top:24%">Hymenoptera</span>
     </div>
     <h2 class="abs" style="left:1010px;top:135px">Hymenoptera</h2>
-    <p class="abs" style="left:1010px;top:200px;width:850px;font-size:38px;line-height:1.25">Ordem de insetos que agrupa as abelhas, vespas e formigas</p>
+    <p class="abs lede" style="left:1010px;top:200px;width:850px;">Ordem de insetos que agrupa as abelhas, vespas e formigas</p>
     <div class="abs" style="left:1010px;top:340px;width:850px;height:454px">
       <img class="mul" src="assets/pranchas-hymenoptera.jpg" alt="Pranchas: abelha, vespas e formigas" style="width:100%;height:100%">
       <span class="hot" data-ficha="abelhas" style="left:0;top:0;width:36%;height:50%" title="Ficha das abelhas" tabindex="0"></span>
@@ -279,14 +302,35 @@ iframe{border:2px solid var(--tinta)!important;border-radius:0!important;box-sha
 <section class="sl" data-i="4">
   <p class="abs" style="left:70px;top:128px;font-size:24px;font-weight:700;color:var(--formiga)">Como tornar esse conhecimento acessível? Nossa proposta: jogos.</p>
   <h2 class="abs" style="left:70px;top:165px">Como desenhamos o jogo</h2>
-  <div class="abs" style="left:74px;top:250px;width:760px;font-size:27px;line-height:1.3">
+  <div class="abs" style="left:74px;top:250px;width:780px;font-size:25px;line-height:1.28">
     <p><b>Adiar o fim do mundo</b> <span class="ref">Krenak, 2019</span><br>Cada jogo conta mais uma história. Quando uma espécie some, somem nomes e histórias.</p>
     <p><b>Futuro ancestral</b> <span class="ref">Krenak, 2022</span><br>O tempo profundo da árvore encontra a memória de quem convive com esses insetos.</p>
     <p><b>Pluriverso</b> <span class="ref">Escobar, 2018</span><br>Nenhuma classificação é a oficial. As comunidades co-desenham regras e nomes.</p>
+    <p><b>Muitas camadas culturais</b><br>Para comunidades indígenas, quando uma espécie endêmica desaparece, ela some do ecossistema e também da cultura e da língua. O jogo trabalha essas camadas.</p>
     <p style="font-size:23px;border-top:2px solid #ddd;padding-top:12px"><b>CLPI e princípios CARE:</b> <span id="care"></span></p>
   </div>
   <div id="modes"></div>
   <div id="grp" data-from="1"></div>
+</section>
+
+<!-- 5b MÍDIAS IMERSIVAS -->
+<section class="sl" data-i="5b">
+  <h2 class="abs" style="left:70px;top:132px">Mídias imersivas: o que vamos usar</h2>
+  <ul class="abs midias" style="left:74px;top:230px;width:820px;font-size:27px;line-height:1.28">
+    <li><b>Jogos interativos</b>: na web e em cartas.</li>
+    <li><b>Captura e modelagem 3D</b>: Gaussian splatting e Blender.</li>
+    <li><b>Realidade aumentada e realidade virtual</b>: o ninho físico ganha camadas digitais.</li>
+    <li><b>Projection mapping</b>: a árvore projetada no espaço (proposta de instalação).</li>
+    <li><b>Desenvolvimento</b>: WebXR no navegador e Unity para os jogos e as experiências.</li>
+  </ul>
+  <p class="abs" style="left:74px;top:700px;width:820px;font-size:25px;line-height:1.3;border-top:2px solid var(--tinta);padding-top:14px"><b>Inspiração:</b> <a href="https://www.media.mit.edu/projects/imaginary-atlas/overview/" target="_blank" rel="noopener">Atlas Imaginário, Amazônia</a>, de Gabriela Bilá (MIT Media Lab). O trailer está na página do projeto.</p>
+  <p class="abs ref" style="left:960px;top:226px;width:900px;font-size:18px">Experiência do visitante, passo a passo <span class="tag" style="vertical-align:0;transform:rotate(-2deg)">proposta</span></p>
+  <div class="abs ux" style="left:960px;top:280px;width:900px">
+    <div data-from="1" data-go="1"><span>Passo 1</span><strong>Chega à árvore</strong>Encontra o ninho físico da caba-tatu, ampliado.</div>
+    <div data-from="2" data-go="2"><span>Passo 2</span><strong>Aponta o celular</strong>Abre no navegador, sem instalar app (WebXR).</div>
+    <div data-from="3" data-go="3"><span>Passo 3</span><strong>Toca no ninho</strong>A camada de realidade aumentada abre e pergunta: quem veio primeiro?</div>
+    <div data-from="4" data-go="4"><span>Passo 4</span><strong>Entra no ninho</strong>O interior aparece em Gaussian splatting e a árvore se desenrola em volta.</div>
+  </div>
 </section>
 
 <!-- 6 GAUSSIAN SPLATTING -->
@@ -332,7 +376,7 @@ iframe{border:2px solid var(--tinta)!important;border-radius:0!important;box-sha
     </ul>
     <div style="display:flex;gap:18px;align-items:center;margin-top:14px">
       <div id="qr"></div>
-      <p style="font-size:20px;margin:0">Site do projeto:<br><b style="font-size:17px;word-break:break-all">rogeriobie2016-ship-it.github.io/filogenia-viva</b></p>
+      <p style="font-size:20px;margin:0">Site do projeto:<br><a href="https://rogeriobie2016-ship-it.github.io/filogenia-viva/" target="_blank" rel="noopener" style="font-size:17px;word-break:break-all">rogeriobie2016-ship-it.github.io/filogenia-viva</a></p>
     </div>
   </div>
 </section>
@@ -345,7 +389,7 @@ iframe{border:2px solid var(--tinta)!important;border-radius:0!important;box-sha
     <p data-from="1"><b style="color:var(--formiga)">1. Celular.</b> WebXR no navegador, sem instalar app. Qualquer visitante, qualquer escola com um celular.</p>
     <p data-from="2"><b style="color:var(--caba)">2. Escola.</b> Parte do catálogo funciona sem internet e em cartas (Memória do ninho), pensada para escolas ribeirinhas do Marajó.</p>
     <p data-from="3"><b style="color:var(--abelha)">3. Museu.</b> Proposta de instalação imersiva no Museu Goeldi (conceito, ainda não acordado): ninho físico ampliado no centro, a árvore projetada em volta, camada de RA no celular e um percurso que termina no Quem você salva?</p>
-    <p data-from="4"><b style="color:var(--roxo)">4. Rede.</b> Começar por quem já está perto: Museu Goeldi (LabCom, educação, comunicação), ASU, UC Davis, Guardiões do Marajó. Conversas possíveis: Atlas Imaginário, Amazônia (Gabriela Bilá, MIT Media Lab), Meriti Lab e Matematicando.</p>
+    <p data-from="4"><b style="color:var(--roxo)">4. Rede.</b> Começar por quem já está perto: <a href="https://www.gov.br/museugoeldi/pt-br" target="_blank" rel="noopener">Museu Goeldi</a> (LabCom, educação, comunicação), <a href="https://www.asu.edu/" target="_blank" rel="noopener">Arizona State University</a>, <a href="https://www.ucdavis.edu/" target="_blank" rel="noopener">UC Davis</a>, Guardiões do Marajó. Conversas possíveis: <a href="https://www.media.mit.edu/projects/imaginary-atlas/overview/" target="_blank" rel="noopener">Atlas Imaginário, Amazônia</a> (Gabriela Bilá, MIT Media Lab), Meriti Lab e Matematicando.</p>
     <p data-from="5"><b style="color:var(--azul)">5. Outros grupos.</b> O mesmo método serve para formigas e abelhas, com os próximos especialistas, e para outros biomas.</p>
   </div>
   <p class="abs ref" style="left:870px;top:905px;width:990px;font-size:19px">Propostas, conversas e próximos passos. Nenhuma parceria, instalação ou acordo está firmado.</p>
@@ -381,7 +425,7 @@ iframe{border:2px solid var(--tinta)!important;border-radius:0!important;box-sha
     <p>O que vocês mudariam antes de consolidarmos a proposta?</p>
     <div style="display:flex;gap:50px;justify-content:center;align-items:center;margin-top:34px;text-align:left">
       <div id="qrbox" style="padding:12px"><div id="qr2" style="width:230px;height:230px"></div></div>
-      <div><p style="font-size:30px;margin:0 0 10px"><b>Site do projeto</b><br>rogeriobie2016-ship-it.github.io/filogenia-viva</p><div id="contatos" style="font-size:23px;line-height:1.45"></div></div>
+      <div><p style="font-size:30px;margin:0 0 10px"><b>Site do projeto</b><br><a href="https://rogeriobie2016-ship-it.github.io/filogenia-viva/" target="_blank" rel="noopener">rogeriobie2016-ship-it.github.io/filogenia-viva</a></p><div id="contatos" style="font-size:23px;line-height:1.45"></div></div>
     </div>
   </div>
 </section>
@@ -539,10 +583,10 @@ const GAME_URL='../index.html#jogo';
 const SPLAT_URL='https://superspl.at/s?id=a54d382b';
 // Contatos do encerramento: preencha ig, in (LinkedIn) e email. Campo vazio não aparece.
 const CONTATOS=[
- {nome:'Antônio Rogério Bié de Moura',ig:'',in:'',email:''},
- {nome:'Melquisedeque Valente',ig:'',in:'',email:''},
- {nome:'Lívia Pires do Prado',ig:'',in:'',email:''},
- {nome:'Nonny de la Peña',ig:'',in:'',email:''}
+ {nome:'Antônio Rogério Bié de Moura',ig:'',in:'',email:'abiedemo@asu.edu'},
+ {nome:'Melquisedeque Valente',ig:'',in:'',email:'melquivalente99@gmail.com'},
+ {nome:'Lívia Pires do Prado',ig:'',in:'',email:'livia.pires7@gmail.com'},
+ {nome:'Nonny de la Peña',ig:'',in:'',email:'anonny@asu.edu'}
 ];
 const SITE_URL='https://rogeriobie2016-ship-it.github.io/filogenia-viva/';
 const SVGNS='http://www.w3.org/2000/svg';
@@ -630,15 +674,35 @@ function splat(){const cv=$('splat'),x=cv.getContext('2d'),W=700,H=800,P=[];canc
       x.globalAlpha=.55;x.fillStyle=u>.8?p.c1:p.c0;x.beginPath();x.ellipse(p.sx+(p.tx-p.sx)*u,p.sy+(p.ty-p.sy)*u,p.r*(1.6-.6*u),p.r*(1-.3*u),p.d*9,0,7);x.fill()}
     x.globalAlpha=1;if(k<1)spAnim=requestAnimationFrame(fr)})(t0)}
 
+/* ---------- capa: ninho e vespas clicáveis ---------- */
+const WSP={head:'M0,-72 C9,-72 15,-68 15,-62 C15,-56 9,-53 0,-53 C-9,-53 -15,-56 -15,-62 C-15,-68 -9,-72 0,-72Z',
+ parts:['M0,-52 C10,-52 16,-45 16,-34 C16,-22 10,-14 0,-13 C-10,-14 -16,-22 -16,-34 C-16,-45 -10,-52 0,-52Z','M0,-13 C2.2,-13 2.6,-8 3,-3 C3.6,2 6,5 6.5,8 L-6.5,8 C-6,5 -3.6,2 -3,-3 C-2.6,-8 -2.2,-13 0,-13Z','M0,8 C10,8 17,18 17,32 C17,50 8,68 0,80 C-8,68 -17,50 -17,32 C-17,18 -10,8 0,8Z'],
+ det:'M-9,-41 Q0,-37 9,-41 M-8,-24 Q0,-20 8,-24 M-15.5,22 Q0,28 15.5,22 M-16.6,36 Q0,42 16.6,36 M-13.6,50 Q0,56 13.6,50 M-8.6,62 Q0,67 8.6,62 M0,80 L0,89',
+ ant:'M4,-70 C7,-78 11,-83 16,-85 C24,-88 31,-96 33,-106',legs:['M12,-46 L24,-57 L33,-73 L37,-83','M14,-32 L32,-24 L46,-6 L52,6','M12,-20 L30,-4 L40,26 L46,44'],
+ wf:'M13,-42 C30,-52 62,-62 92,-58 C104,-56 108,-48 100,-42 C82,-30 44,-28 13,-38Z',wh:'M12,-34 C28,-32 52,-30 70,-22 C76,-18 72,-12 64,-12 C44,-12 24,-22 12,-30Z'};
+function wasp(p,x,y,r,s){const o=el('g',{class:'wasp',transform:`translate(${x} ${y}) rotate(${r}) scale(${s})`},p),g=el('g',{class:'bd'},o);
+ for(const sx of [1,-1]){const hf=el('g',{transform:`scale(${sx} 1)`},g),w=el('g',{class:'wg'},hf);
+  for(const d of [WSP.wf,WSP.wh])el('path',{d,fill:'#f3ebd9','fill-opacity':.8,stroke:'#16130e','stroke-width':1.6},w);
+  WSP.legs.forEach(d=>el('path',{d,fill:'none',stroke:'#16130e','stroke-width':2.6,'stroke-linecap':'round','stroke-linejoin':'round'},hf));
+  el('path',{d:WSP.ant,fill:'none',stroke:'#16130e','stroke-width':2.3,'stroke-linecap':'round'},hf)}
+ el('path',{d:WSP.head,fill:'#16130e'},g);WSP.parts.forEach(d=>el('path',{d,fill:'#16130e'},g));el('path',{d:WSP.det,fill:'none',stroke:'#e2a22b','stroke-width':1.7},g);return o}
+nestArt($('capaNest'));
+[[95,150,-55,.62],[430,95,40,.7],[395,225,115,.55],[250,60,-8,.42]].forEach(a=>wasp($('capaWasps'),...a));
+function voa(){const ws=[...document.querySelectorAll('#capaWasps .wasp')];ws.forEach(w=>w.classList.add('fly'));buzz();
+ setTimeout(()=>{if(cur===0)next();setTimeout(()=>ws.forEach(w=>w.classList.remove('fly')),900)},RM?0:950)}
+$('capaNinho').addEventListener('click',voa);
+document.querySelectorAll('[data-go]').forEach(d=>d.addEventListener('click',()=>go(cur,+d.dataset.go)));
+
 /* ---------- roteiro ---------- */
 const FULL=[-1050,-370,2460],COVER=[-133,-933,3200],VESP=[380,60,1100],HID=[-1050,-370,2460];
 const S=[
- {steps:0,t:'0:30',cam:()=>[COVER,.4],n:'Apresente os autores e a pergunta: como contar a história evolutiva da vida usando a biodiversidade amazônica, os saberes tradicionais e as tecnologias imersivas?'},
+ {steps:0,t:'0:30',cam:()=>[COVER,.92],n:'Apresente os autores e a pergunta: como contar a história evolutiva da vida usando a biodiversidade amazônica, os saberes tradicionais e as tecnologias imersivas?'},
  {steps:2,t:'1:00',cam:s=>s===1?[FULL,1]:[s===2?COVER:FULL,0],n:'Filogenia e Hymenoptera (slide do Melqui). Avance uma vez: zoom na árvore da vida e abre a árvore dos Hymenoptera, com 153 mil+ espécies, ~280 milhões de anos, eussocialidade mais de uma vez, maioria solitária. Vespas polinizam, controlam, decompõem, dispersam. Conhecimento preso em inglês. Avance de novo: a pergunta do Melqui.'},
  {steps:7,t:'1:00',cam:()=>[VESP,0],n:'Caba-tatu, Synoeca surinama. Primeiro avanço: o casco do tatu vai para cima do ninho (origem do nome). Depois, um nome por avanço: cachicamas, carachupa, armadilhas, conchajonas, caba-tatu, marimbondo-tatu. Caba vem do tupi, marimbondo do quimbundo. Pontos no mapa são aproximados; armadilhas e conchajonas estão sem local confirmado.'},
  {steps:6,t:'0:45',cam:()=>[VESP,0],n:'Cada avanço acende uma espécie de Synoeca no mapa. As espécies ocupam climas diferentes e têm distribuição separada (Viana, Duran e Menezes, 2024). Kayapó: classificação própria, vespas em destaque (Posey, 1981). Da tese do Melqui, só o que ele autorizar.'},
  {steps:1,t:'1:00',cam:()=>[FULL,1],n:'Metodologia. Krenak (2019): cada jogo conta mais uma história. Krenak (2022): futuro ancestral. Escobar (2018): nenhuma classificação é a oficial. Avance ou aperte G: a árvore vira agrupamentos. Troque o modo nos botões (Ninho, Ferroada, Vida em grupo, Nome). CLPI e CARE.'},
- {steps:0,t:'1:00',cam:()=>[VESP,0],n:'Como capturamos: macro com empilhamento de foco, Blender, Gaussian splatting. A animação é ilustrativa, não é captura real. Foto de artigo não serve: precisa de 50 a 200 fotos macro.'},
+ {steps:4,t:'0:45',cam:()=>[VESP,0],n:'Mídias imersivas que vamos usar: jogos interativos, captura e modelagem 3D (Gaussian splatting, Blender), realidade aumentada e virtual, projection mapping. Desenvolvimento em WebXR e Unity. Inspiração: Atlas Imaginário, Amazônia (Gabriela Bilá, MIT Media Lab), o link abre a página com o trailer. Cada avanço mostra um passo da experiência do visitante. É proposta, não instalação pronta.'},
+ {steps:0,t:'0:45',cam:()=>[VESP,0],n:'Como capturamos: macro com empilhamento de foco, Blender, Gaussian splatting. A animação é ilustrativa, não é captura real. Foto de artigo não serve: precisa de 50 a 200 fotos macro.'},
  {steps:1,t:'1:00',cam:()=>[VESP,0],n:'Demo em construção. Avance: a foto dá zoom na abertura do ninho. Ao lado, a cena em Gaussian splatting (SuperSplat): arraste para girar. Depois de mexer na cena, tire o mouse de cima dela para as setas voltarem a passar os slides. Diga que a captura macro com o Melqui é o próximo passo. Arquitetura: Wenzel, 2020.'},
  {steps:0,t:'1:15',cam:()=>[FULL,0],n:'Jogo 1 ao vivo: jogue um par de "Quem veio primeiro?". Depois cite o catálogo: Árvore viva (RA), Quem é essa caba?, Nomes que voam, Memória do ninho (cartas), Quem você salva? QR leva ao site. Depois de clicar no jogo, as setas continuam passando os slides.'},
  {steps:5,t:'1:15',cam:()=>[FULL,0],n:'Parte principal. Um anel por avanço: celular, escola, museu, rede, outros grupos. Fale direto com Meriti Lab e Matematicando, que estão na sala. Tudo é proposta ou conversa, nada firmado.'},
@@ -665,11 +729,11 @@ function go(i,st,quiet){i=Math.max(0,Math.min(S.length-1,i));st=Math.max(0,Math.
   $('ghost').classList.toggle('over',i===2&&st>=1);
   sy(i===3?st-1:-1);
   if(i===4){setMode(st>=1?(mode==='arvore'?'ninho':mode):'arvore')}else{tree.classList.remove('grp');if(changed)mode='arvore'}
-  if(i===5&&changed)splat();
-  $('zoomNest').classList.toggle('in',i===6&&st>=1);
-  if(i===7&&!$('game').src)$('game').src=GAME_URL;
-  if(i===6&&!$('splatScene').src)$('splatScene').src=SPLAT_URL;
-  $('stage').classList.toggle('fim',i===10&&st===2);
+  if(i===6&&changed)splat();
+  $('zoomNest').classList.toggle('in',i===7&&st>=1);
+  if(i===8&&!$('game').src)$('game').src=GAME_URL;
+  if(i===7&&!$('splatScene').src)$('splatScene').src=SPLAT_URL;
+  $('stage').classList.toggle('fim',i===11&&st===2);
   $('foot').style.display='flex';
   if(changed){tSlide=Date.now();if(!quiet)buzz()}
   $('nT').textContent=`Parada ${i+1} de ${S.length}${s.steps?` · passo ${st}/${s.steps}`:''} · alvo ${s.t}`;$('nB').textContent=s.n;
