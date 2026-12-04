@@ -189,7 +189,7 @@ iframe{border:2px solid var(--tinta)!important;border-radius:0!important;box-sha
 #dots span{background:rgba(22,19,14,.22)}#dots span.on{background:var(--tinta)}
 #foot button{font-size:14px;padding:3px 12px;border-color:var(--tinta);background:var(--claro);color:var(--tinta)}
 #foot button[aria-pressed=true]{background:var(--tinta);color:var(--claro)}
-.sl::before{content:"Fig. " counter(sl,decimal-leading-zero) " / 13 · Filogenia Viva"}
+.sl::before{content:"Fig. " counter(sl,decimal-leading-zero) " / 14 · Filogenia Viva"}
 .lede{font:400 46px/1.12 var(--f-display)!important;color:var(--tinta);margin-top:26px}
 a{color:var(--terra-txt);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 a:hover{background:var(--mel);color:var(--tinta)}
@@ -292,6 +292,14 @@ i,em{font-size:1em}
 .fluxo b{background:var(--mata);color:var(--claro);font:700 19px var(--f-grot);font-stretch:68%;letter-spacing:.08em;text-transform:uppercase;padding:9px 14px;border:2px solid var(--tinta);box-shadow:4px 4px 0 var(--mel)}
 .fluxo i{width:26px;height:2px;background:var(--tinta);position:relative;flex:none}
 .fluxo i::after{content:"";position:absolute;right:-1px;top:-5px;border-left:9px solid var(--tinta);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.pilares img.capa{float:right;width:86px;height:128px;object-fit:cover;margin:2px 0 6px 14px;border:2px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta)}
+.cit blockquote{font:italic 500 88px/1.06 var(--f-display);letter-spacing:-.01em;color:var(--tinta)}
+.cit .asp{left:60px;top:150px;font:500 300px/1 var(--f-display);color:var(--terra);height:200px}
+.cit svg text{font:500 19px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;fill:var(--terra-txt)}
+.portal{transform-origin:25% 8%;transition:transform .25s ease}
+.portal:hover,.portal:focus-visible{transform:rotate(-4deg) scale(1.08)}
+.portal text,.cit svg.portal text{font:500 13px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;fill:var(--terra-txt)}
+#enx.bf .wg{animation-duration:.2s}
 </style>
 </head>
 <body>
@@ -305,7 +313,7 @@ i,em{font-size:1em}
   <h1 class="abs" style="left:0;right:0;top:185px">FILOGENIA VIVA:</h1>
   <h2 class="abs" style="left:110px;right:110px;top:300px;text-align:center;font-size:50px">Jogos e mídias imersivas para contar a evolução de abelhas, formigas e vespas em diálogo com os saberes tradicionais da Amazônia</h2>
   <div class="abs" style="right:80px;top:470px;text-align:right;font-size:34px;line-height:1.38;color:#16130e">
-    Antônio Rogério Bié de Moura <span class="ref" style="font-size:22px">(Arizona State University)</span><br>
+    Antônio Rogério Bié de Moura <span class="ref" style="font-size:22px">(Arizona State University · Universidade Federal do Ceará, UFC)</span><br>
     Melquisedeque Valente <span class="ref" style="font-size:22px">(UFPA, MPEG, UC Davis)</span><br>
     Lívia Pires do Prado <span class="ref" style="font-size:22px">(ITV, MPEG)</span><br>
     Nonny de la Peña <span class="ref" style="font-size:22px">(Arizona State University)</span>
@@ -406,12 +414,12 @@ i,em{font-size:1em}
   <p class="abs" style="left:70px;top:128px;font-size:24px;font-weight:700;color:var(--formiga)">Como tornar esse conhecimento acessível? Nossa proposta: jogos.</p>
   <h2 class="abs" style="left:70px;top:165px">Como desenhamos o jogo</h2>
   <div class="abs pilares" style="left:70px;top:252px;width:800px">
-    <div><span>Pilar 1 · Krenak, 2019</span><strong>Adiar o fim do mundo</strong>Cada jogo conta mais uma história. Quando uma espécie some, somem nomes e histórias.</div>
+    <div><img class="capa" src="assets/livro-krenak-2019.webp" alt="Capa do livro Ideias para adiar o fim do mundo, de Ailton Krenak"><span>Pilar 1 · Krenak, 2019</span><strong>Adiar o fim do mundo</strong>Cada jogo conta mais uma história. Quando uma espécie some, somem nomes e histórias.</div>
     <div><span>Pilar 2 · Krenak, 2022</span><strong>Futuro ancestral</strong>O tempo profundo da árvore encontra a memória de quem convive com esses insetos.</div>
-    <div><span>Pilar 3 · Escobar, 2018</span><strong>Pluriverso</strong>Nenhuma classificação é a oficial. As comunidades co-desenham regras e nomes.</div>
+    <div><img class="capa" src="assets/livro-escobar-2018.webp" alt="Capa do livro Designs for the Pluriverse, de Arturo Escobar"><span>Pilar 3 · Escobar, 2018</span><strong>Pluriverso</strong>Nenhuma classificação é a oficial. As comunidades co-desenham regras e nomes.</div>
     <div><span>Pilar 4</span><strong>Muitas camadas culturais</strong>Quando uma espécie endêmica desaparece, ela some do ecossistema e também da cultura e da língua.</div>
   </div>
-  <p class="abs" style="left:74px;top:745px;width:790px;font-size:22px;line-height:1.3;border-top:2px solid var(--tinta);padding-top:12px"><b>CLPI e princípios CARE:</b> <span id="care"></span></p>
+  <p class="abs" style="left:74px;top:742px;width:790px;font-size:21px;line-height:1.26;border-top:2px solid var(--tinta);padding-top:8px"><b>CLPI e princípios CARE:</b> <span id="care"></span><span class="ref" style="font-size:13px;display:block;margin-top:3px">Capas: Companhia das Letras (2019) e Duke University Press (2018).</span></p>
   <div id="modes"></div>
   <div id="grp" data-from="1"></div>
 </section>
@@ -540,6 +548,16 @@ i,em{font-size:1em}
     <div class="rc" tabindex="0" role="button" data-v="https://www.youtube-nocookie.com/embed/7w69racK9AA?rel=0&autoplay=1"><div class="th"><img src="https://i.ytimg.com/vi/7w69racK9AA/hqdefault.jpg" alt="" loading="lazy"></div><div class="bd"><span>Alasca · feito com a comunidade</span><strong>Never Alone (Kisima Ingitchuna)</strong>Jogo feito em parceria com a comunidade nativa do Alasca.</div></div>
     <div class="rc" tabindex="0" role="button" data-v="https://rogeriobie2016-ship-it.github.io/midiando-jogos/"><div class="th"><img src="assets/ref-midiando.png" alt="" loading="lazy"></div><div class="bd"><span>Ceará · UFC</span><strong>Midiando Jogos</strong>Jogos de educação midiática do projeto de extensão Midiando, em protótipo. Jogável no navegador.</div></div>
   </div>
+</section>
+
+<!-- 10c CITAÇÃO -->
+<section class="sl cit" data-i="10c">
+  <p class="abs ref" style="left:74px;top:140px;font-size:18px">Para fechar · uma voz da Amazônia</p>
+  <div class="abs asp" aria-hidden="true">“</div>
+  <blockquote class="abs" style="left:150px;top:268px;width:1060px;margin:0">Os povos indígenas estão na linha de frente da emergência climática</blockquote>
+  <p class="abs" style="left:154px;top:668px;width:1010px;font-size:36px;line-height:1.22">Por isso, ela pede que estejam no centro das decisões.<br><b>Colaborar começa por decidir junto.</b></p>
+  <p class="abs ref" style="left:154px;top:812px;width:1050px;font-size:18px;line-height:1.6">Txai Suruí, povo Paiter Suruí (Rondônia) · abertura da COP26, Glasgow, 2021<br><a href="https://blogs.correiobraziliense.com.br/aricunha/digna-e-legitima-representante-dos-brasileiros-na-cop26/" target="_blank" rel="noopener">Discurso reproduzido no Correio Braziliense</a></p>
+  <svg class="abs" style="left:1270px;top:232px;width:560px;height:560px" viewBox="0 0 560 560" aria-hidden="true"><g transform="translate(485.0 280.0) rotate(62) scale(1.05)"><path class="fo" d="M0 0C14-26 52-34 84-18C58 6 22 10 0 0Z" fill="#23513a" stroke="#16130e" stroke-width="1.6" style="animation-delay:-0.00s"/></g><g transform="translate(506.0 328.0) rotate(74) scale(1.17)"><path class="fo" d="M0 0C14-26 52-34 84-18C58 6 22 10 0 0Z" fill="#2f6a4b" stroke="#16130e" stroke-width="1.6" style="animation-delay:-0.20s"/></g><g transform="translate(467.3 363.4) rotate(86) scale(1.29)"><path class="fo" d="M0 0C14-26 52-34 84-18C58 6 22 10 0 0Z" fill="#23513a" stroke="#16130e" stroke-width="1.6" style="animation-delay:-0.40s"/></g><g transform="translate(466.9 415.8) rotate(98) scale(1.05)"><path class="fo" d="M0 0C14-26 52-34 84-18C58 6 22 10 0 0Z" fill="#e2a22b" stroke="#16130e" stroke-width="1.6" style="animation-delay:-0.60s"/></g><g transform="translate(417.2 432.3) rotate(110) scale(1.17)"><path class="fo" d="M0 0C14-26 52-34 84-18C58 6 22 10 0 0Z" fill="#23513a" stroke="#16130e" stroke-width="1.6" style="animation-delay:-0.80s"/></g><g transform="translate(395.5 480.1) rotate(122) scale(1.29)"><path class="fo" d="M0 0C14-26 52-34 84-18C58 6 22 10 0 0Z" fill="#2f6a4b" stroke="#16130e" stroke-width="1.6" style="animation-delay:-1.00s"/></g><g transform="translate(343.3 475.0) rotate(134) scale(1.05)"><path class="fo" d="M0 0C14-26 52-34 84-18C58 6 22 10 0 0Z" fill="#a63a22" stroke="#16130e" stroke-width="1.6" style="animation-delay:-1.20s"/></g><g transform="translate(304.1 509.7) rotate(146) scale(1.17)"><path class="fo" d="M0 0C14-26 52-34 84-18C58 6 22 10 0 0Z" fill="#23513a" stroke="#16130e" stroke-width="1.6" style="animation-delay:-1.40s"/></g><g transform="translate(258.6 483.9) rotate(158) scale(1.29)"><path class="fo" d="M0 0C14-26 52-34 84-18C58 6 22 10 0 0Z" fill="#2f6a4b" stroke="#16130e" stroke-width="1.6" style="animation-delay:-1.60s"/></g><g transform="translate(208.6 499.7) rotate(170) scale(1.05)"><path class="fo" d="M0 0C14-26 52-34 84-18C58 6 22 10 0 0Z" fill="#23513a" stroke="#16130e" stroke-width="1.6" style="animation-delay:-0.00s"/></g><g transform="translate(177.5 457.5) rotate(182) scale(1.17)"><path class="fo" d="M0 0C14-26 52-34 84-18C58 6 22 10 0 0Z" fill="#e2a22b" stroke="#16130e" stroke-width="1.6" style="animation-delay:-0.20s"/></g><g transform="translate(125.4 451.7) rotate(194) scale(1.29)"><path class="fo" d="M0 0C14-26 52-34 84-18C58 6 22 10 0 0Z" fill="#23513a" stroke="#16130e" stroke-width="1.6" style="animation-delay:-0.40s"/></g><g transform="translate(114.2 400.5) rotate(206) scale(1.05)"><path class="fo" d="M0 0C14-26 52-34 84-18C58 6 22 10 0 0Z" fill="#2f6a4b" stroke="#16130e" stroke-width="1.6" style="animation-delay:-0.60s"/></g><g transform="translate(69.0 374.0) rotate(218) scale(1.17)"><path class="fo" d="M0 0C14-26 52-34 84-18C58 6 22 10 0 0Z" fill="#a63a22" stroke="#16130e" stroke-width="1.6" style="animation-delay:-0.80s"/></g><g transform="translate(79.5 322.6) rotate(230) scale(1.29)"><path class="fo" d="M0 0C14-26 52-34 84-18C58 6 22 10 0 0Z" fill="#23513a" stroke="#16130e" stroke-width="1.6" style="animation-delay:-1.00s"/></g><g transform="translate(49.0 280.0) rotate(242) scale(1.05)"><path class="fo" d="M0 0C14-26 52-34 84-18C58 6 22 10 0 0Z" fill="#2f6a4b" stroke="#16130e" stroke-width="1.6" style="animation-delay:-1.20s"/></g><g transform="translate(79.5 237.4) rotate(254) scale(1.17)"><path class="fo" d="M0 0C14-26 52-34 84-18C58 6 22 10 0 0Z" fill="#23513a" stroke="#16130e" stroke-width="1.6" style="animation-delay:-1.40s"/></g><g transform="translate(69.0 186.0) rotate(266) scale(1.29)"><path class="fo" d="M0 0C14-26 52-34 84-18C58 6 22 10 0 0Z" fill="#e2a22b" stroke="#16130e" stroke-width="1.6" style="animation-delay:-1.60s"/></g><g transform="translate(114.2 159.5) rotate(278) scale(1.05)"><path class="fo" d="M0 0C14-26 52-34 84-18C58 6 22 10 0 0Z" fill="#23513a" stroke="#16130e" stroke-width="1.6" style="animation-delay:-0.00s"/></g><g transform="translate(125.4 108.3) rotate(290) scale(1.17)"><path class="fo" d="M0 0C14-26 52-34 84-18C58 6 22 10 0 0Z" fill="#2f6a4b" stroke="#16130e" stroke-width="1.6" style="animation-delay:-0.20s"/></g><g transform="translate(177.5 102.5) rotate(302) scale(1.29)"><path class="fo" d="M0 0C14-26 52-34 84-18C58 6 22 10 0 0Z" fill="#a63a22" stroke="#16130e" stroke-width="1.6" style="animation-delay:-0.40s"/></g><g transform="translate(208.6 60.3) rotate(314) scale(1.05)"><path class="fo" d="M0 0C14-26 52-34 84-18C58 6 22 10 0 0Z" fill="#23513a" stroke="#16130e" stroke-width="1.6" style="animation-delay:-0.60s"/></g><g transform="translate(258.6 76.1) rotate(326) scale(1.17)"><path class="fo" d="M0 0C14-26 52-34 84-18C58 6 22 10 0 0Z" fill="#2f6a4b" stroke="#16130e" stroke-width="1.6" style="animation-delay:-0.80s"/></g><g transform="translate(304.1 50.3) rotate(338) scale(1.29)"><path class="fo" d="M0 0C14-26 52-34 84-18C58 6 22 10 0 0Z" fill="#23513a" stroke="#16130e" stroke-width="1.6" style="animation-delay:-1.00s"/></g><g transform="translate(343.3 85.0) rotate(350) scale(1.05)"><path class="fo" d="M0 0C14-26 52-34 84-18C58 6 22 10 0 0Z" fill="#e2a22b" stroke="#16130e" stroke-width="1.6" style="animation-delay:-1.20s"/></g><g transform="translate(395.5 79.9) rotate(362) scale(1.17)"><path class="fo" d="M0 0C14-26 52-34 84-18C58 6 22 10 0 0Z" fill="#23513a" stroke="#16130e" stroke-width="1.6" style="animation-delay:-1.40s"/></g><g transform="translate(417.2 127.7) rotate(374) scale(1.29)"><path class="fo" d="M0 0C14-26 52-34 84-18C58 6 22 10 0 0Z" fill="#2f6a4b" stroke="#16130e" stroke-width="1.6" style="animation-delay:-1.60s"/></g><g transform="translate(466.9 144.2) rotate(386) scale(1.05)"><path class="fo" d="M0 0C14-26 52-34 84-18C58 6 22 10 0 0Z" fill="#a63a22" stroke="#16130e" stroke-width="1.6" style="animation-delay:-0.00s"/></g><g transform="translate(467.3 196.6) rotate(398) scale(1.17)"><path class="fo" d="M0 0C14-26 52-34 84-18C58 6 22 10 0 0Z" fill="#23513a" stroke="#16130e" stroke-width="1.6" style="animation-delay:-0.20s"/></g><g transform="translate(506.0 232.0) rotate(410) scale(1.29)"><path class="fo" d="M0 0C14-26 52-34 84-18C58 6 22 10 0 0Z" fill="#2f6a4b" stroke="#16130e" stroke-width="1.6" style="animation-delay:-0.40s"/></g><text x="280" y="262" text-anchor="middle">comunidade</text><text x="280" y="292" text-anchor="middle">colaboração</text><text x="280" y="322" text-anchor="middle">escuta</text></svg>
 </section>
 
 <!-- 11 PRÓXIMOS PASSOS -->
@@ -741,7 +759,7 @@ const AGR={
     }
   ]
 };
-const GAME_URL='../index.html#jogo';
+const GAME_URL=/github\.io$/.test(location.hostname)?'../index.html#jogo':'https://rogeriobie2016-ship-it.github.io/filogenia-viva/#jogo';
 const SPLAT_URL='https://superspl.at/s?id=a54d382b';
 // Contatos do encerramento: preencha ig, in (LinkedIn) e email. Campo vazio não aparece.
 const CONTATOS=[
@@ -851,15 +869,15 @@ function wasp(p,x,y,r,s){const o=el('g',{class:'wasp',transform:`translate(${x} 
 nestArt($('capaNest'));
 [[95,150,-55,.62],[430,95,40,.7],[395,225,115,.55],[250,60,-8,.42]].forEach(a=>wasp($('capaWasps'),...a));
 const FM={"head":"M0,-80 C12,-80 17,-72 16,-62 C15,-54 8,-49 0,-49 C-8,-49 -15,-54 -16,-62 C-17,-72 -12,-80 0,-80Z","parts":["M0,-48 C8,-48 10,-42 9,-35 C8,-28 6,-24 6,-18 C6,-12 4,-8 0,-8 C-4,-8 -6,-12 -6,-18 C-6,-24 -8,-28 -9,-35 C-10,-42 -8,-48 0,-48Z","M0,-7 C3.6,-7 4.6,-4.5 4.6,-2 C4.6,1 3,3 0,3 C-3,3 -4.6,1 -4.6,-2 C-4.6,-4.5 -3.6,-7 0,-7Z","M0,4 C12,4 18,14 18,26 C18,40 10,50 0,52 C-10,50 -18,40 -18,26 C-18,14 -12,4 0,4Z"],"det":"M-8,-36 Q0,-33 8,-36 M-6,-20 Q0,-17 6,-20 M-17,18 Q0,24 17,18 M-17.4,31 Q0,37 17.4,31 M-12,43 Q0,48 12,43","ant":"M6,-76 L23,-82 C29,-90 31,-98 29,-106","legs":["M8,-42 L22,-52 L34,-68 L40,-80","M8,-30 L28,-28 L44,-10 L54,2","M6,-16 L26,-4 L40,24 L50,42"]},AB={"head":"M0,-64 C10,-64 15,-60 15,-54 C15,-48 9,-45 0,-45 C-9,-45 -15,-48 -15,-54 C-15,-60 -10,-64 0,-64Z","parts":["M0,-45 C13,-45 20,-37 20,-26 C20,-15 13,-8 0,-8 C-13,-8 -20,-15 -20,-26 C-20,-37 -13,-45 0,-45Z","M0,-8 C14,-8 23,4 23,20 C23,38 12,52 0,58 C-12,52 -23,38 -23,20 C-23,4 -14,-8 0,-8Z"],"det":"M-10,-33 Q0,-29 10,-33 M-20,6 Q0,13 20,6 M-22.6,20 Q0,27 22.6,20 M-19.5,34 Q0,41 19.5,34 M-11.5,46 Q0,52 11.5,46","ant":"M4,-62 C7,-69 10,-72 14,-74 C20,-76 24,-82 25,-90","legs":["M14,-38 L26,-48 L34,-60 L37,-68","M18,-24 L35,-17 L45,-1 L49,9","M14,-12 L31,3 L39,25 L43,39"],"wf":"M17,-33 C32,-45 58,-53 80,-49 C90,-47 92,-39 85,-34 C68,-23 40,-23 17,-29Z","wh":"M16,-25 C31,-23 49,-21 61,-14 C66,-10 62,-6 56,-6 C41,-7 26,-15 16,-21Z"};
-function bicho(S,p,cor,detc){const o=el('g',{class:'wasp'},p),g=el('g',{class:'bd'},o);
+function bicho(S,p,cor,detc){const o=el('g',{class:'wasp'},p),g=el('g',{class:'bd'},o),wc=S.wc?S.wc[Math.random()*S.wc.length|0]:'#f3ebd9';
  for(const sx of [1,-1]){const hf=el('g',{transform:'scale('+sx+' 1)'},g);
-  if(S.wf){const w=el('g',{class:'wg'},hf);for(const d of [S.wf,S.wh])el('path',{d,fill:'#f3ebd9','fill-opacity':.8,stroke:'#16130e','stroke-width':1.6},w)}
+  if(S.wf){const w=el('g',{class:'wg'},hf);for(const d of [S.wf,S.wh])el('path',{d,fill:wc,'fill-opacity':S.wc?.96:.8,stroke:'#16130e','stroke-width':1.6},w)}
   S.legs.forEach(d=>el('path',{d,fill:'none',stroke:'#16130e','stroke-width':2.6,'stroke-linecap':'round','stroke-linejoin':'round'},hf));
   el('path',{d:S.ant,fill:'none',stroke:'#16130e','stroke-width':2.3,'stroke-linecap':'round'},hf)}
  el('path',{d:S.head,fill:cor},g);S.parts.forEach(d=>el('path',{d,fill:cor},g));el('path',{d:S.det,fill:'none',stroke:detc,'stroke-width':1.7},g);return o}
 let enxOn=0;
 function enxame(S,cor,detc,bgc,x0,y0,depois){if(enxOn)return;if(RM){depois();return}enxOn=1;buzz();
- const NS='http://www.w3.org/2000/svg',sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','0 0 1920 1080');sv.id='enx';
+ const NS='http://www.w3.org/2000/svg',sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','0 0 1920 1080');sv.id='enx';if(S.wc)sv.setAttribute('class','bf');
  const bg=document.createElementNS(NS,'rect');bg.setAttribute('width',1920);bg.setAttribute('height',1080);bg.setAttribute('fill',bgc);bg.style.opacity=0;bg.style.transition='opacity .55s ease-in .5s';sv.appendChild(bg);
  $('stage').appendChild(sv);const ws=[];
  for(let k=0;k<120;k++){const r=Math.random()*360,w=bicho(S,sv,cor,detc);
@@ -877,6 +895,19 @@ poe(FM,'fmBugs','#a63a22','#16130e',[[70,112,62,.3],[318,108,-66,.28],[150,52,28
 poe(AB,'abBugs','#e2a22b','#16130e',[[70,70,-58,.34],[318,60,48,.36],[300,128,120,.28]]);
 $('formigueiro').addEventListener('click',e=>{e.stopPropagation();enxame(FM,'#a63a22','#16130e','#f3ebd9',1205,902,()=>{if(cur===1)next()})});
 $('colmeia').addEventListener('click',e=>{e.stopPropagation();enxame(AB,'#e2a22b','#16130e','#23513a',1665,972,()=>{if(cur===1)next()})});
+const BF={"head":"M0,-52 C6,-52 9,-48 9,-43 C9,-38 5,-35 0,-35 C-5,-35 -9,-38 -9,-43 C-9,-48 -6,-52 0,-52Z","parts":["M0,-35 C6,-35 8,-28 8,-20 C8,-12 6,-6 0,-6 C-6,-6 -8,-12 -8,-20 C-8,-28 -6,-35 0,-35Z","M0,-6 C5,-6 6,4 6,16 C6,32 3,46 0,50 C-3,46 -6,32 -6,16 C-6,4 -5,-6 0,-6Z"],"det":"M-5,6 Q0,8 5,6 M-5,18 Q0,20 5,18 M-4,30 Q0,32 4,30","ant":"M3,-50 C8,-64 14,-74 24,-80","legs":[],"wf":"M6,-28 C24,-62 70,-84 96,-70 C108,-62 104,-36 90,-20 C70,-2 30,-6 6,-14Z","wh":"M6,-12 C30,-8 66,-2 78,20 C86,40 70,58 52,56 C34,54 14,26 6,2Z","wc":["#e2a22b","#a63a22","#3f78a8","#f3ebd9"]};
+{const ART={"v":"<path d=\"M8 14 C40 6 110 18 152 8\" fill=\"none\" stroke=\"#8a7753\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M80 13 C58 18 46 38 48 60 C50 84 64 100 80 103 C96 100 110 84 112 60 C114 38 102 18 80 13Z\" fill=\"#c7b594\" stroke=\"#16130e\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M51 44 Q80 54 109 44 M49 64 Q80 76 111 64 M56 84 Q80 94 104 84\" fill=\"none\" stroke=\"#8a7753\" stroke-width=\"3\" stroke-linecap=\"round\"/><ellipse cx=\"80\" cy=\"96\" rx=\"8\" ry=\"4\" fill=\"#16130e\"/>","a":"<path d=\"M8 14 C40 6 110 18 152 8\" fill=\"none\" stroke=\"#8a7753\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M80 13 C52 16 38 36 38 58 C38 84 58 102 80 102 C102 102 122 84 122 58 C122 36 108 16 80 13Z\" fill=\"#ecc16f\" stroke=\"#16130e\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M44 40 Q80 50 116 40 M38 60 Q80 72 122 60 M44 80 Q80 92 116 80\" fill=\"none\" stroke=\"#16130e\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><ellipse cx=\"80\" cy=\"91\" rx=\"9\" ry=\"6\" fill=\"#16130e\"/>","f":"<path d=\"M6 102 C30 101 46 54 68 42 C76 38 84 38 92 42 C114 54 130 101 154 102Z\" fill=\"#c7b594\" stroke=\"#16130e\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M50 82 q10 -5 20 0 M84 68 q12 -5 24 0 M62 94 q14 -5 28 0 M72 56 q8 -4 16 0\" fill=\"none\" stroke=\"#8a7753\" stroke-width=\"3\" stroke-linecap=\"round\"/><ellipse cx=\"80\" cy=\"44\" rx=\"9\" ry=\"4\" fill=\"#16130e\"/>","b":"<path d=\"M8 14 C40 6 110 18 152 8\" fill=\"none\" stroke=\"#8a7753\" stroke-width=\"8\" stroke-linecap=\"round\"/><path transform=\"translate(112 12) rotate(28) scale(.5)\" d=\"M0 0C14-26 52-34 84-18C58 6 22 10 0 0Z\" fill=\"#2f6a4b\" stroke=\"#16130e\" stroke-width=\"3\"/><path d=\"M80 12 V24\" stroke=\"#16130e\" stroke-width=\"2\"/><path d=\"M80 22 C70 26 66 42 68 60 C70 80 76 96 80 102 C84 96 90 80 92 60 C94 42 90 26 80 22Z\" fill=\"#2f6a4b\" stroke=\"#16130e\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M69 58 Q80 63 91 58 M71 72 Q80 77 89 72 M74 86 Q80 90 86 86\" fill=\"none\" stroke=\"#16130e\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"75\" cy=\"41\" r=\"2.4\" fill=\"#e2a22b\"/><circle cx=\"85\" cy=\"41\" r=\"2.4\" fill=\"#e2a22b\"/><circle cx=\"80\" cy=\"34\" r=\"2.4\" fill=\"#e2a22b\"/>"},
+ TIPO={v:['clique','no ninho',WSP,'#16130e','#e2a22b','#e2a22b',[[30,52,-40,.22],[130,74,62,.2]]],
+  f:['clique','no formigueiro',FM,'#a63a22','#16130e','#f3ebd9',[[24,90,68,.2],[134,88,-70,.18]]],
+  a:['clique','na colmeia',AB,'#e2a22b','#16130e','#23513a',[[22,48,-52,.22],[136,36,42,.2]]],
+  b:['clique','na crisálida',BF,'#16130e','#e2a22b','#23513a',[[128,62,24,.3],[34,44,-30,.2]]]},
+ MAPA={2:'v',3:'f',4:'a',5:'v',6:'f',7:'a',8:'v',9:'f',10:'a',11:'v',12:'b'};
+ document.querySelectorAll('section.sl').forEach((s,i)=>{const k=MAPA[i];if(!k)return;const A=TIPO[k],nome=A[0]+' '+A[1];
+  s.insertAdjacentHTML('beforeend','<svg class="abs toca portal" style="left:800px;top:962px;width:320px;height:112px" viewBox="0 0 320 112" role="button" tabindex="0" aria-label="'+nome+' para ir ao próximo slide"><title>'+nome+'</title>'+ART[k]+'<g class="pb"></g><text x="164" y="60">'+A[0]+'</text><text x="164" y="80">'+A[1]+'</text></svg>');
+  const p=s.lastElementChild,pb=p.querySelector('.pb');
+  A[6].forEach(a=>bicho(A[2],pb,A[3],A[4]).setAttribute('transform','translate('+a[0]+' '+a[1]+') rotate('+a[2]+') scale('+a[3]+')'));
+  const vai=e=>{e.stopPropagation();enxame(A[2],A[3],A[4],A[5],880,1020,()=>{if(cur===i)go(i+1,0)})};
+  p.addEventListener('click',vai);p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();vai(e)}})})}
 {const cp=$('copa'),LF='M0 0C14-26 52-34 84-18C58 6 22 10 0 0Z',PAL=['#23513a','#23513a','#2f6a4b','#23513a','#e2a22b','#2f6a4b','#a63a22'];
  for(let k=58;k>=1;k--){const a=k*137.5,r=27*Math.sqrt(k),x=430+r*Math.cos(a*Math.PI/180),y=285+r*.82*Math.sin(a*Math.PI/180);
   const g=el('g',{transform:'translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+(a%360).toFixed(0)+') scale('+(1+((k*7)%5)/10)+')'},cp);
@@ -907,6 +938,7 @@ const S=[
  {steps:5,t:'1:15',cam:()=>[FULL,0],n:'Parte principal. Um anel por avanço: celular, escola, museu, rede, outros grupos. Fale direto com Meriti Lab e Matematicando, que estão na sala. Tudo é proposta ou conversa, nada firmado.'},
  {steps:0,t:'0:30',cam:()=>[FULL,0],n:'Guardiões do Marajó: só o confirmado. Projeto de educação em escolas ribeirinhas do Marajó, ligado ao Melqui; a narrativa da caba-tatu se passa lá. Melqui pode completar na fala. Sem números, escolas ou datas.'},
  {steps:0,t:'0:30',cam:()=>[FULL,0],n:'Referências, projetos que conversam com o nosso: Huni Kuin (Amazônia), Árida (semiárido), Mission 1.5 (ONU, PNUD), Atlas Imaginário (MIT Media Lab), Never Alone (Alasca) e Midiando Jogos (UFC). Clique em um card para abrir o vídeo; Esc ou clique fora fecha.'},
+ {steps:0,t:'0:20',cam:()=>[FULL,0],n:'Citação de Txai Suruí, do povo Paiter Suruí, na abertura da COP26 (2021). Ligue com a proposta: escuta com comunidades, CLPI e decidir junto. Depois, próximos passos.'},
  {steps:2,t:'0:15',cam:s=>[COVER,0],n:'Próximos passos e o convite: vamos conversar e colaborar. Agradeça a CAPES, o CNPq e os coautores. Avance: tela com o QR do site e os contatos. Avance de novo: tela de encerramento do JECCTI.'}
 ];
 const sls=[...document.querySelectorAll('.sl')];
@@ -933,7 +965,7 @@ function go(i,st,quiet){i=Math.max(0,Math.min(S.length-1,i));st=Math.max(0,Math.
   $('zoomNest').classList.toggle('in',i===7&&st>=1);
   if(i===8&&!$('game').src)$('game').src=GAME_URL;
   if(i===7&&!$('splatScene').src)$('splatScene').src=SPLAT_URL;
-  $('stage').classList.toggle('fim',i===12&&st===2);
+  $('stage').classList.toggle('fim',i===13&&st===2);
   $('foot').style.display='flex';
   if(changed){tSlide=Date.now();if(!quiet)buzz()}
   $('nT').textContent=`Parada ${i+1} de ${S.length}${s.steps?` · passo ${st}/${s.steps}`:''} · alvo ${s.t}`;$('nB').textContent=s.n;
