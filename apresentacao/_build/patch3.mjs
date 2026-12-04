@@ -150,6 +150,10 @@ between('<div data-only="1" class="fimtx">', '</section>', `<div data-only="1" c
 
 rep("new QRCode($('qr2'),{text:SITE_URL,width:230,height:230})", "new QRCode($('qr2'),{text:SITE_URL,width:230,height:230});new QRCode($('qr3'),{text:'http://rogeriobie.site/',width:230,height:230});new QRCode($('qrIg'),{text:'https://www.instagram.com/guardioes_do_marajo/',width:230,height:230})");
 
+// árvore não passa por baixo do texto dos próximos passos; pergunta na serifa
+rep("cam:s=>[COVER,s?0:.25]", "cam:s=>[COVER,0]");
+rep("font:italic 700 46px/1.15 'Archivo Variable',Archivo,Arial,sans-serif;color:var(--formiga)", "font:italic 500 50px/1.12 var(--f-display);color:var(--terra)");
+
 if (/[—–]/.test(h.replace(/<script[\s\S]*?<\/script>/g, m => m))) console.log('AVISO: travessao encontrado');
 fs.writeFileSync(f, h);
 // checagem de sintaxe do JS
