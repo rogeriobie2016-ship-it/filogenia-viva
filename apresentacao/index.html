@@ -247,6 +247,8 @@ i,em{font-size:1em}
 .qrb p{font-size:23px;line-height:1.25;margin:0}
 #qr2,#qr3,#qrIg{width:180px;height:180px}
 #qr2 img,#qr2 canvas,#qr3 img,#qr3 canvas,#qrIg img,#qrIg canvas{width:180px!important;height:180px!important}
+.tb{font-size:14px!important;padding:5px 11px!important;letter-spacing:.06em!important}
+#refs{display:flex;gap:8px}
 </style>
 </head>
 <body>
@@ -366,13 +368,14 @@ i,em{font-size:1em}
     <div class="mcard"><svg viewBox="0 0 104 80"><path class="f" d="M40 40L98 10v60L40 52z"/><rect x="4" y="32" width="36" height="26" rx="4"/><circle cx="27" cy="45" r="7"/><path d="M11 58v8M33 58v8"/></svg><span>04</span><strong>Projection mapping</strong>A árvore projetada no espaço (proposta de instalação).</div>
     <div class="mcard"><svg viewBox="0 0 104 80"><path d="M34 22L12 40l22 18M70 22l22 18-22 18"/><path d="M60 12L44 68" stroke="#a63a22"/></svg><span>05</span><strong>Desenvolvimento</strong>WebXR no navegador e Unity para os jogos e as experiências.</div>
   </div>
-  <p class="abs ref" style="left:70px;top:538px;width:840px;font-size:17px">Referência de projection mapping · trailer</p>
-  <iframe id="atlas" class="abs" title="Trailer do Atlas Imaginário, Amazônia" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen src="https://www.youtube-nocookie.com/embed/sDGVry0uioA?rel=0" style="left:70px;top:572px;width:540px;height:304px;background:#111"></iframe>
-  <div class="abs" style="left:640px;top:572px;width:280px;font-size:21px;line-height:1.28">
-    <p><b><a href="https://www.media.mit.edu/projects/imaginary-atlas/overview/" target="_blank" rel="noopener">Atlas Imaginário, Amazônia</a></b></p>
-    <p>Instalação imersiva de Gabriela Bilá, do MIT Media Lab, em turnê pelo mundo.</p>
-    <p>Nossa referência para a árvore projetada no espaço.</p>
+  <div class="abs" id="refs" style="left:70px;top:530px;width:860px">
+    <button class="tb" data-ref="atlas" aria-pressed="true">Atlas Imaginário</button>
+    <button class="tb" data-ref="midiando" aria-pressed="false">Midiando Jogos</button>
+    <button class="tb" data-ref="huni" aria-pressed="false">Huni Kuin</button>
+    <button class="tb" data-ref="never" aria-pressed="false">Never Alone</button>
   </div>
+  <iframe id="atlas" class="abs" title="Trailer do Atlas Imaginário, Amazônia" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen src="https://www.youtube-nocookie.com/embed/sDGVry0uioA?rel=0" style="left:70px;top:572px;width:540px;height:304px;background:#111"></iframe>
+  <div class="abs" id="refTx" style="left:640px;top:572px;width:285px;font-size:20px;line-height:1.27"></div>
   <p class="abs ref" style="left:960px;top:538px;width:890px;font-size:17px">Experiência do visitante, passo a passo <span class="tag" style="vertical-align:0;transform:rotate(-2deg);font-size:15px;padding:2px 9px">proposta</span></p>
   <div class="abs ux" style="left:960px;top:584px;width:890px">
     <div data-from="1" data-go="1"><span>Passo 1</span><strong>Chega à árvore</strong>Encontra o ninho físico da caba-tatu, ampliado.</div>
@@ -474,11 +477,11 @@ i,em{font-size:1em}
       <li>Escuta com comunidades, com CLPI, depois do levantamento bibliográfico.</li>
       <li>Trazer especialistas de formigas e abelhas.</li>
     </ul>
-    <p class="abs" style="left:74px;top:770px;width:1050px;font:italic 500 50px/1.12 var(--f-display);color:var(--terra)">O que vocês mudariam antes de consolidarmos a proposta?</p>
+    <p class="abs" style="left:74px;top:770px;width:1050px;font:italic 500 50px/1.12 var(--f-display);color:var(--terra)">Vamos conversar e colaborar</p>
   </div>
   <div data-only="1" class="abs" style="inset:0">
     <h2 class="abs" style="left:70px;top:124px;font-size:96px">Obrigado!</h2>
-    <p class="abs" style="left:590px;top:150px;width:740px;font-size:30px;line-height:1.2">O que vocês mudariam antes de consolidarmos a proposta?</p>
+    <p class="abs" style="left:590px;top:150px;width:740px;font-size:30px;line-height:1.2">Vamos conversar e colaborar</p>
     <div class="abs time" style="left:70px;top:262px;width:1250px">
       <div class="p"><div class="f"><img src="assets/equipe-rogerio.jpg" alt="Antônio Rogério Bié de Moura" style="object-position:50% 45%"></div><strong>Antônio Rogério Bié de Moura</strong><a href="mailto:abiedemo@asu.edu">abiedemo@asu.edu</a><a href="https://www.linkedin.com/in/rogerio-bie" target="_blank" rel="noopener">linkedin.com/in/rogerio-bie</a><a href="https://wa.me/18186945652" target="_blank" rel="noopener">WhatsApp +1 818 694 5652</a></div>
       <div class="p"><div class="f"><img src="assets/equipe-melqui.jpg" alt="Melquisedeque Valente" style="object-position:50% 58%"></div><strong>Melquisedeque Valente</strong><a href="mailto:melquivalente99@gmail.com">melquivalente99@gmail.com</a><a href="https://www.linkedin.com/in/melquisedeque-valente-a52a17149" target="_blank" rel="noopener">LinkedIn: melquisedeque-valente</a><a href="https://wa.me/559192849235" target="_blank" rel="noopener">WhatsApp +55 91 9284-9235</a></div>
@@ -865,6 +868,18 @@ document.querySelectorAll('iframe').forEach(f=>f.addEventListener('mouseleave',(
 drawModes();go(fromHash(),0,true);
 {const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
  s.onload=()=>{try{new QRCode($('qr'),{text:SITE_URL,width:170,height:170});new QRCode($('qr2'),{text:SITE_URL,width:230,height:230});new QRCode($('qr3'),{text:'http://rogeriobie.site/',width:230,height:230});new QRCode($('qrIg'),{text:'https://www.instagram.com/guardioes_do_marajo/',width:230,height:230})}catch(_){}};document.head.appendChild(s)}
+}
+</script>
+<script>
+{const R={
+ atlas:['https://www.youtube-nocookie.com/embed/sDGVry0uioA?rel=0','<p><b><a href="https://www.media.mit.edu/projects/imaginary-atlas/overview/" target="_blank" rel="noopener">Atlas Imaginário, Amazônia</a></b></p><p>Instalação imersiva de Gabriela Bilá, do MIT Media Lab, em turnê pelo mundo.</p><p>Nossa referência para a árvore projetada no espaço.</p>'],
+ midiando:['https://rogeriobie2016-ship-it.github.io/midiando-jogos/','<p><b><a href="https://rogeriobie2016-ship-it.github.io/midiando-jogos/" target="_blank" rel="noopener">Midiando Jogos</a></b></p><p>Jogos de educação midiática do projeto de extensão Midiando (UFC), em protótipo.</p><p>Jogável aqui mesmo, no navegador.</p>'],
+ huni:['https://www.youtube-nocookie.com/embed/Y0l7KV_OACE?rel=0','<p><b><a href="https://www.youtube.com/watch?v=Y0l7KV_OACE" target="_blank" rel="noopener">Huni Kuin: Yube Baitana</a></b></p><p>Jogo de plataforma sobre histórias ancestrais do povo Huni Kuin, feito com as comunidades do Rio Jordão.</p>'],
+ never:['https://www.youtube-nocookie.com/embed/7w69racK9AA?rel=0','<p><b><a href="https://www.youtube.com/watch?v=7w69racK9AA" target="_blank" rel="noopener">Never Alone (Kisima Ingitchuna)</a></b></p><p>Jogo feito em parceria com a comunidade nativa do Alasca.</p>']};
+ const fr=document.getElementById('atlas'),tx=document.getElementById('refTx'),bs=[...document.querySelectorAll('#refs button')];
+ const set=k=>{tx.innerHTML=R[k][1];if(fr.src!==R[k][0])fr.src=R[k][0];bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.ref===k))};
+ bs.forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();set(b.dataset.ref);b.blur()}));
+ tx.innerHTML=R.atlas[1];
 }
 </script>
 </body>
